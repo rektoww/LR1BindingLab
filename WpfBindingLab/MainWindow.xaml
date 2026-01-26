@@ -4,9 +4,38 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfBindingLab"
+        xmlns:views="clr-namespace:WpfBindingLab.Views"
+        xmlns:viewModels="clr-namespace:WpfBindingLab.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="MainWindow" Height="900" Width="900">
+    <TabControl ItemsSource="{Binding Tabs}">
+        <TabControl.ItemTemplate>
+            <DataTemplate>
+                <TextBlock Text="{Binding Header}" />
+            </DataTemplate>
+        </TabControl.ItemTemplate>
+        <TabControl.ContentTemplate>
+            <DataTemplate>
+                <ContentControl Content="{Binding ViewModel}">
+                    <ContentControl.Resources>
+                        <DataTemplate DataType="{x:Type viewModels:DefaultBindingViewModel}">
+                            <views:DefaultBindingView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:TwoWayBindingViewModel}">
+                            <views:TwoWayBindingView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:OneWayBindingViewModel}">
+                            <views:OneWayBindingView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:OneTimeBindingViewModel}">
+                            <views:OneTimeBindingView />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type viewModels:TriggersViewModel}">
+                            <views:TriggersView />
+                        </DataTemplate>
+                    </ContentControl.Resources>
+                </ContentControl>
+            </DataTemplate>
+        </TabControl.ContentTemplate>
+    </TabControl>
 </Window>
