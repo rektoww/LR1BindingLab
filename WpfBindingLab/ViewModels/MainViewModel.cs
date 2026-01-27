@@ -1,10 +1,13 @@
-﻿using System.Collections.ObjectModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
 
 namespace WpfBindingLab.ViewModels
 {
-    public class MainViewModel : ViewModelBase
+    public partial class MainViewModel : ObservableObject
     {
-        public ObservableCollection<TabItemViewModel> Tabs { get; } = new();
+        [ObservableProperty]
+        private ObservableCollection<TabItemViewModel> _tabs = new();
 
         public MainViewModel()
         {
@@ -38,20 +41,12 @@ namespace WpfBindingLab.ViewModels
     }
 
     // Модель для вкладки
-    public class TabItemViewModel : ViewModelBase
+    public partial class TabItemViewModel : ObservableObject
     {
-        private string _header;
-        public string Header
-        {
-            get => _header;
-            set => SetField(ref _header, value);
-        }
+        [ObservableProperty]
+        private string _header = "";
 
-        private ViewModelBase _viewModel;
-        public ViewModelBase ViewModel
-        {
-            get => _viewModel;
-            set => SetField(ref _viewModel, value);
-        }
+        [ObservableProperty]
+        private ObservableObject _viewModel = null!;
     }
 }

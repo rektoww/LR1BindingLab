@@ -283,12 +283,12 @@
                                    Margin="0,0,0,10" />
 
                         <!-- Кнопка с Event Trigger и анимацией -->
-                        <Button Content="Кликни меня! (счёт: 0)"
+                        <Button Content="Кликни меня!"
                                 Height="50"
                                 Width="200"
                                 HorizontalAlignment="Center"
                                 Margin="0,10"
-                                Click="AnimatedButton_Click"
+                                Command="{Binding IncrementClickCommand}"
                                 Name="AnimatedButton">
                             <Button.Triggers>
                                 <!-- EventTrigger 1: При наведении мыши -->
@@ -404,21 +404,21 @@
                             HorizontalAlignment="Center"
                             Margin="0,20,0,0">
                     <Button Content="Переключить Администратора"
-                            Click="ToggleAdmin_Click"
+                            Command="{Binding ToggleAdminCommand}"
                             Margin="10"
                             Padding="15,10"
                             Background="LightBlue"
                             FontWeight="Bold" />
 
                     <Button Content="Переключить Активность"
-                            Click="ToggleActive_Click"
+                            Command="{Binding ToggleActiveCommand}"
                             Margin="10"
                             Padding="15,10"
                             Background="LightGreen"
                             FontWeight="Bold" />
 
                     <Button Content="Сбросить всё"
-                            Click="ResetAll_Click"
+                            Command="{Binding ResetAllCommand}"
                             Margin="10"
                             Padding="15,10"
                             Background="LightCoral"

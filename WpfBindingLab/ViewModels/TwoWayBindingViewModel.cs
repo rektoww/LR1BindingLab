@@ -1,18 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
 
 namespace WpfBindingLab.ViewModels
 {
-    public class TwoWayBindingViewModel : ViewModelBase
+    public partial class TwoWayBindingViewModel : ObservableObject
     {
-        private string _spiderText = "Я - Человек-паук";
-        public string SpiderText
+        [ObservableProperty]
+        private string _spiderText = "Я - Человек-паук (Community Toolkit)";
+
+        [RelayCommand]
+        public void ResetText()
         {
-            get => _spiderText;
-            set => SetField(ref _spiderText, value);
+            SpiderText = "Я - Человек-паук (Community Toolkit)";
+        }
+
+        [RelayCommand]
+        public void ChangePropertyFromCode()
+        {
+            SpiderText = $"Изменено в {DateTime.Now:T} (Community Toolkit)";
         }
     }
 }

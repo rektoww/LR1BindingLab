@@ -7,9 +7,9 @@
              mc:Ignorable="d"
              d:DesignHeight="600"
              d:DesignWidth="800">
-
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid Background="White">
-            <StackPanel Margin="20">
+            <StackPanel Margin="20,20,20,39">
 
                 <!-- Заголовок -->
                 <TextBlock Text="Привязка по умолчанию (Default Binding)"
@@ -21,11 +21,10 @@
                 <TextBlock Text="Нажмите Tab для применения изменений"
                            FontSize="18"
                            FontWeight="SemiBold"
-                           Margin="0,0,0,10"
                            TextAlignment="Center"
                            Foreground="DarkBlue" />
 
-            <!-- Пояснение -->
+                <!-- Пояснение -->
 
                 <!-- Картинка Питера Паркера -->
                 <Border BorderBrush="Gray"
@@ -62,7 +61,7 @@
 
                     <!-- TextBox с привязкой по умолчанию (TwoWay) -->
                     <StackPanel Grid.Row="0"
-                                Margin="0,0,0,30">
+                                Margin="0,0,0,10">
                         <TextBlock Text="TextBox (привязка по умолчанию = TwoWay):"
                                    FontWeight="Bold"
                                    Foreground="DarkRed" />
@@ -81,7 +80,7 @@
 
                     <!-- TextBlock с привязкой по умолчанию (OneWay) -->
                     <StackPanel Grid.Row="1"
-                                Margin="0,0,0,30">
+                                Margin="0,0,0,10">
                         <TextBlock Text="TextBlock (привязка по умолчанию = OneWay):"
                                    FontWeight="Bold"
                                    Foreground="DarkBlue" />
@@ -132,5 +131,5 @@
                 </Grid>
             </StackPanel>
         </Grid>
-
+    </ScrollViewer>
 </UserControl>

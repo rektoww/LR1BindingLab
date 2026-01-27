@@ -196,14 +196,14 @@
                             HorizontalAlignment="Center"
                             Margin="0,20,0,0">
                     <Button Content="Изменить статус (ViewModel → View)"
-                            Click="ChangeStatus_Click"
+                            Command="{Binding ChangeStatusCommand}"
                             Margin="10"
                             Padding="15,10"
                             Background="LightGreen"
                             FontWeight="Bold" />
 
                     <Button Content="Сбросить значения"
-                            Click="ResetValues_Click"
+                            Command="{Binding ResetValuesCommand}"
                             Margin="10"
                             Padding="15,10"
                             Background="LightCoral"

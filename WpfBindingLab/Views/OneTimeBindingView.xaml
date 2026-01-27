@@ -7,69 +7,72 @@
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="800">
-    <Grid Background="White">
-        <StackPanel VerticalAlignment="Center"
-                    HorizontalAlignment="Center"
-                    Width="400">
-
-            <!-- Заголовок -->
-            <TextBlock Text="OneTime Binding Demo"
-                       FontSize="18"
-                       FontWeight="Bold"
-                       Foreground="DarkBlue"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,20" />
-
-            <!-- Текущее значение в ViewModel -->
-            <Border BorderBrush="LightGray"
-                    BorderThickness="1"
-                    Padding="10"
-                    Background="AliceBlue">
-                <StackPanel>
-                    <TextBlock Text="Текущее значение в ViewModel:"
-                               FontWeight="Bold" />
-                    <TextBlock x:Name="ViewModelValueText"
-                               Text="{Binding Message}"
-                               Margin="0,5,0,0"
-                               FontSize="14" />
-                </StackPanel>
-            </Border>
-
-            <!-- OneTime TextBox -->
-            <TextBlock Text="TextBox с OneTime привязкой:"
-                       Margin="0,20,0,5"
-                       FontWeight="Bold" />
-
-            <TextBox x:Name="OneTimeTextBox"
-                     Width="300"
-                     Height="30"
-                     Text="{Binding Message, Mode=OneTime}"
-                     BorderBrush="Blue"
-                     BorderThickness="2"
-                     HorizontalContentAlignment="Center" />
-
-            <TextBlock Text="Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически"
-                       FontStyle="Italic"
-                       Foreground="Gray"
-                       TextWrapping="Wrap"
-                       Margin="0,5,0,0" />
-
-            <!-- Кнопки для демонстрации -->
-            <StackPanel Orientation="Horizontal"
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Background="White">
+            <StackPanel VerticalAlignment="Center"
                         HorizontalAlignment="Center"
-                        Margin="0,20">
-                <Button Content="Изменить значение в VM"
-                        Click="ChangeValue_Click"
-                        Margin="5"
-                        Padding="15,8"
-                        Background="LightGreen" />
+                        Width="400">
 
-                <Button Content="Обновить TextBox вручную"
-                        Click="UpdateTextBox_Click"
-                        Margin="5"
-                        Padding="15,8"
-                        Background="LightCoral" />
+                <!-- Заголовок -->
+                <TextBlock Text="OneTime Binding Demo"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="DarkBlue"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20" />
+
+                <!-- Текущее значение в ViewModel -->
+                <Border BorderBrush="LightGray"
+                        BorderThickness="1"
+                        Padding="10"
+                        Background="AliceBlue">
+                    <StackPanel>
+                        <TextBlock Text="Текущее значение в ViewModel:"
+                                   FontWeight="Bold" />
+                        <TextBlock x:Name="ViewModelValueText"
+                                   Text="{Binding Message}"
+                                   Margin="0,5,0,0"
+                                   FontSize="14" />
+                    </StackPanel>
+                </Border>
+
+                <!-- OneTime TextBox -->
+                <TextBlock Text="TextBox с OneTime привязкой:"
+                           Margin="0,20,0,5"
+                           FontWeight="Bold" />
+
+                <TextBox x:Name="OneTimeTextBox"
+                         Width="300"
+                         Height="30"
+                         Text="{Binding Message, Mode=OneTime}"
+                         BorderBrush="Blue"
+                         BorderThickness="2"
+                         HorizontalContentAlignment="Center" />
+
+                <TextBlock Text="Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически"
+                           FontStyle="Italic"
+                           Foreground="Gray"
+                           TextWrapping="Wrap"
+                           Margin="0,5,0,0" />
+
+                <!-- Кнопки для демонстрации -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,20">
+                    <Button Content="Изменить значение в VM"
+                            Command="{Binding ChangeValueCommand}"
+                            Margin="5"
+                            Padding="15,8"
+                            Background="LightGreen" />
+
+                    <Button Content="Обновить TextBox вручную"
+                            Click="UpdateTextBox_Click"
+                            Command="{Binding RequestViewUpdateCommand}"
+                            Margin="5"
+                            Padding="15,8"
+                            Background="LightCoral" />
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
-    </Grid>
+        </Grid>
+    </ScrollViewer>
 </UserControl>

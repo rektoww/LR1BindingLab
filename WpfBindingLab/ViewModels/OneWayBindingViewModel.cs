@@ -1,73 +1,49 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
 using System.Windows.Media;
 
 namespace WpfBindingLab.ViewModels
 {
-    public class OneWayBindingViewModel : ViewModelBase
+    public partial class OneWayBindingViewModel : ObservableObject
     {
-        // 1. Текст только для чтения
-        private string _readOnlyText = "Этот текст можно только читать";
-        public string ReadOnlyText
-        {
-            get => _readOnlyText;
-            set => SetField(ref _readOnlyText, value);
-        }
+        [ObservableProperty]
+        private string _readOnlyText = "Этот текст можно только читать (Community Toolkit)";
 
-        // 2. Прогресс (только отображение)
+        [ObservableProperty]
         private double _progressValue = 65;
-        public double ProgressValue
-        {
-            get => _progressValue;
-            set => SetField(ref _progressValue, value);
-        }
 
-        // 3. Статус (может меняться из кода)
-        private string _statusMessage = "Готов к работе";
-        public string StatusMessage
-        {
-            get => _statusMessage;
-            set => SetField(ref _statusMessage, value);
-        }
+        [ObservableProperty]
+        private string _statusMessage = "Готов к работе (Community Toolkit)";
 
-        // 4. Цвет статуса (зависит от значения)
+        [ObservableProperty]
         private Brush _statusColor = Brushes.Green;
-        public Brush StatusColor
-        {
-            get => _statusColor;
-            set => SetField(ref _statusColor, value);
-        }
 
-        // 5. Время последнего обновления
+        [ObservableProperty]
         private DateTime _lastUpdate = DateTime.Now;
-        public DateTime LastUpdate
-        {
-            get => _lastUpdate;
-            set => SetField(ref _lastUpdate, value);
-        }
 
-        // Метод для изменения статуса (имитация работы)
+        [RelayCommand]
         public void ChangeStatus()
         {
             StatusMessage = "Выполняется обработка...";
             StatusColor = Brushes.Orange;
             ProgressValue = 25;
 
-            // Через секунду "завершаем" работу
             System.Threading.Tasks.Task.Delay(1000).ContinueWith(_ =>
             {
-                StatusMessage = "Работа завершена!";
+                StatusMessage = "Работа завершена! (Community Toolkit)";
                 StatusColor = Brushes.Blue;
                 ProgressValue = 100;
                 LastUpdate = DateTime.Now;
             }, System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
         }
 
-        // Метод для сброса
+        [RelayCommand]
         public void ResetValues()
         {
-            ReadOnlyText = "Этот текст можно только читать";
+            ReadOnlyText = "Этот текст можно только читать (Community Toolkit)";
             ProgressValue = 65;
-            StatusMessage = "Готов к работе";
+            StatusMessage = "Готов к работе (Community Toolkit)";
             StatusColor = Brushes.Green;
             LastUpdate = DateTime.Now;
         }
