@@ -12,21 +12,21 @@ namespace WpfBindingLab.ViewModels
         public bool IsInputExcellent => UserInput?.Length >= 6;
         // 1. Для DataTrigger - статус валидации
         private string _userInput = "";
-public string UserInput
-{
-    get => _userInput;
-    set
-    {
-        if (SetField(ref _userInput, value))
+        public string UserInput
         {
-            // Уведомляем об изменении зависимых свойств
-            OnPropertyChanged(nameof(IsInputEmpty));
-            OnPropertyChanged(nameof(IsInputTooShort));
-            OnPropertyChanged(nameof(IsInputGood));
-            OnPropertyChanged(nameof(IsInputExcellent));
+            get => _userInput;
+            set
+            {
+                if (SetField(ref _userInput, value))
+                {
+                    // Уведомляем об изменении зависимых свойств
+                    OnPropertyChanged(nameof(IsInputEmpty));
+                    OnPropertyChanged(nameof(IsInputTooShort));
+                    OnPropertyChanged(nameof(IsInputGood));
+                    OnPropertyChanged(nameof(IsInputExcellent));
+                }
+            }
         }
-    }
-}
 
         // 2. Для MultiDataTrigger - несколько условий
         private bool _isAdmin = false;
@@ -44,7 +44,6 @@ public string UserInput
         }
 
         // 3. Для PropertyTrigger демонстрации (свойство самого элемента)
-        // Note: Property триггеры работают со свойствами элементов, а не ViewModel
 
         // 4. Счётчик для анимации
         private int _clickCount = 0;
