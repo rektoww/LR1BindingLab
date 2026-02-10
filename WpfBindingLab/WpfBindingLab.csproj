@@ -6,7 +6,15 @@
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Images\peter_parker.jpg" />
+    <None Remove="Images\spider.jpg" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\peter_parker.jpg" />
+    <Resource Include="Images\spider.jpg" />
   </ItemGroup>
 </Project>
