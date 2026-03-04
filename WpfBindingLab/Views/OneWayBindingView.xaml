@@ -1,9 +1,10 @@
-﻿<UserControl x:Class="WpfBindingLab.Views.OneWayBindingView"
+<UserControl x:Class="WpfBindingLab.Views.OneWayBindingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:WpfBindingLab.Views"
+             xmlns:loc="clr-namespace:WpfBindingLab"
              mc:Ignorable="d"
              d:DesignHeight="600"
              d:DesignWidth="800">
@@ -13,7 +14,7 @@
             <StackPanel Margin="20">
 
                 <!-- Заголовок -->
-                <TextBlock Text="Односторонние привязки (OneWay Binding)"
+                <TextBlock Text="{loc:Loc OneWay_Title}"
                            FontSize="22"
                            FontWeight="Bold"
                            Margin="0,0,0,20"
@@ -21,7 +22,7 @@
                            Foreground="DarkBlue" />
 
                 <!-- Пояснение -->
-                <TextBlock Text="Элементы только для отображения ( ViewModel --> View)"
+                <TextBlock Text="{loc:Loc OneWay_Subtitle}"
                            FontSize="14"
                            TextAlignment="Center"
                            Margin="0,0,0,30"
@@ -36,7 +37,7 @@
                         CornerRadius="5"
                         Margin="0,0,0,15">
                     <StackPanel>
-                        <TextBlock Text="1. TextBlock (только чтение):"
+                        <TextBlock Text="{loc:Loc OneWay_Section1_Title}"
                                    FontWeight="Bold"
                                    FontSize="16"
                                    Foreground="DarkRed" />
@@ -51,11 +52,11 @@
                                        TextWrapping="Wrap" />
                         </Border>
 
-                        <TextBlock Text="Mode=OneWay - данные только из ViewModel"
+                        <TextBlock Text="{loc:Loc OneWay_Section1_Help1}"
                                    FontStyle="Italic"
                                    Foreground="Gray"
                                    FontSize="11" />
-                        <TextBlock Text="Нельзя изменить через интерфейс"
+                        <TextBlock Text="{loc:Loc OneWay_Section1_Help2}"
                                    Foreground="Red"
                                    FontSize="11"
                                    FontWeight="Bold" />
@@ -70,7 +71,7 @@
                         CornerRadius="5"
                         Margin="0,0,0,15">
                     <StackPanel>
-                        <TextBlock Text="2. ProgressBar (только отображение прогресса):"
+                        <TextBlock Text="{loc:Loc OneWay_Section2_Title}"
                                    FontWeight="Bold"
                                    FontSize="16"
                                    Foreground="DarkBlue" />
@@ -85,11 +86,11 @@
                                    FontSize="12"
                                    Margin="0,5" />
 
-                        <TextBlock Text="Mode=OneWay - показывает прогресс из ViewModel"
+                        <TextBlock Text="{loc:Loc OneWay_Section2_Help1}"
                                    FontStyle="Italic"
                                    Foreground="Gray"
                                    FontSize="11" />
-                        <TextBlock Text="Нельзя перемещать мышкой (только отображение)"
+                        <TextBlock Text="{loc:Loc OneWay_Section2_Help2}"
                                    Foreground="Red"
                                    FontSize="11"
                                    FontWeight="Bold" />
@@ -104,7 +105,7 @@
                         CornerRadius="5"
                         Margin="0,0,0,15">
                     <StackPanel>
-                        <TextBlock Text="3. Динамический статус (данные меняются в ViewModel):"
+                        <TextBlock Text="{loc:Loc OneWay_Section3_Title}"
                                    FontWeight="Bold"
                                    FontSize="16"
                                    Foreground="DarkGreen" />
@@ -127,7 +128,7 @@
                                    FontStyle="Italic"
                                    Margin="0,5" />
 
-                        <TextBlock Text="Оба свойства (StatusMessage и StatusColor) привязаны как OneWay"
+                        <TextBlock Text="{loc:Loc OneWay_Section3_Help}"
                                    FontStyle="Italic"
                                    Foreground="Gray"
                                    FontSize="11" />
@@ -142,7 +143,7 @@
                         CornerRadius="5"
                         Margin="0,0,0,15">
                     <StackPanel>
-                        <TextBlock Text="4. Сравнение: Slider (TwoWay) vs ProgressBar (OneWay):"
+                        <TextBlock Text="{loc:Loc OneWay_Section4_Title}"
                                    FontWeight="Bold"
                                    FontSize="16"
                                    Foreground="DarkViolet" />
@@ -156,13 +157,13 @@
                             <!-- Slider (можно изменять) -->
                             <StackPanel Grid.Column="0"
                                         Margin="10">
-                                <TextBlock Text="Slider (TwoWay):"
+                                <TextBlock Text="{loc:Loc OneWay_Section4_SliderTitle}"
                                            FontWeight="Bold" />
                                 <Slider Value="{Binding ProgressValue, Mode=TwoWay}"
                                         Minimum="0"
                                         Maximum="100"
                                         Margin="0,5" />
-                                <TextBlock Text="Можно двигать --> меняет свойство"
+                                <TextBlock Text="{loc:Loc OneWay_Section4_SliderHelp}"
                                            Foreground="Green"
                                            FontSize="11" />
                             </StackPanel>
@@ -170,20 +171,20 @@
                             <!-- ProgressBar (только чтение) -->
                             <StackPanel Grid.Column="1"
                                         Margin="10">
-                                <TextBlock Text="ProgressBar (OneWay):"
+                                <TextBlock Text="{loc:Loc OneWay_Section4_ProgressTitle}"
                                            FontWeight="Bold" />
                                 <ProgressBar Value="{Binding ProgressValue, Mode=OneWay}"
                                              Minimum="0"
                                              Maximum="100"
                                              Margin="0,5"
                                              Height="20" />
-                                <TextBlock Text="Только показывает значение"
+                                <TextBlock Text="{loc:Loc OneWay_Section4_ProgressHelp}"
                                            Foreground="Blue"
                                            FontSize="11" />
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="Slider меняет ProgressValue → ProgressBar автоматически обновляется"
+                        <TextBlock Text="{loc:Loc OneWay_Section4_Summary}"
                                    FontStyle="Italic"
                                    Foreground="Purple"
                                    Margin="0,10,0,0"
@@ -195,14 +196,14 @@
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             Margin="0,20,0,0">
-                    <Button Content="Изменить статус (ViewModel → View)"
+                    <Button Content="{loc:Loc OneWay_ChangeStatus}"
                             Click="ChangeStatus_Click"
                             Margin="10"
                             Padding="15,10"
                             Background="LightGreen"
                             FontWeight="Bold" />
 
-                    <Button Content="Сбросить значения"
+                    <Button Content="{loc:Loc OneWay_ResetValues}"
                             Click="ResetValues_Click"
                             Margin="10"
                             Padding="15,10"

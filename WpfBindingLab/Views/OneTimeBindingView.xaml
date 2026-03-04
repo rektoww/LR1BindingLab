@@ -1,9 +1,10 @@
-﻿<UserControl x:Class="WpfBindingLab.Views.OneTimeBindingView"
+<UserControl x:Class="WpfBindingLab.Views.OneTimeBindingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:WpfBindingLab.Views"
+             xmlns:loc="clr-namespace:WpfBindingLab"
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="800">
@@ -13,7 +14,7 @@
                     Width="400">
 
             <!-- Заголовок -->
-            <TextBlock Text="OneTime Binding Demo"
+            <TextBlock Text="{loc:Loc OneTime_Title}"
                        FontSize="18"
                        FontWeight="Bold"
                        Foreground="DarkBlue"
@@ -26,7 +27,7 @@
                     Padding="10"
                     Background="AliceBlue">
                 <StackPanel>
-                    <TextBlock Text="Текущее значение в ViewModel:"
+                    <TextBlock Text="{loc:Loc OneTime_CurrentValue_Title}"
                                FontWeight="Bold" />
                     <TextBlock x:Name="ViewModelValueText"
                                Text="{Binding Message}"
@@ -36,7 +37,7 @@
             </Border>
 
             <!-- OneTime TextBox -->
-            <TextBlock Text="TextBox с OneTime привязкой:"
+            <TextBlock Text="{loc:Loc OneTime_TextBox_Title}"
                        Margin="0,20,0,5"
                        FontWeight="Bold" />
 
@@ -48,7 +49,7 @@
                      BorderThickness="2"
                      HorizontalContentAlignment="Center" />
 
-            <TextBlock Text="Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически"
+            <TextBlock Text="{loc:Loc OneTime_TextBox_Help}"
                        FontStyle="Italic"
                        Foreground="Gray"
                        TextWrapping="Wrap"
@@ -58,13 +59,13 @@
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center"
                         Margin="0,20">
-                <Button Content="Изменить значение в VM"
+                <Button Content="{loc:Loc OneTime_ChangeValue}"
                         Click="ChangeValue_Click"
                         Margin="5"
                         Padding="15,8"
                         Background="LightGreen" />
 
-                <Button Content="Обновить TextBox вручную"
+                <Button Content="{loc:Loc OneTime_UpdateTextBox}"
                         Click="UpdateTextBox_Click"
                         Margin="5"
                         Padding="15,8"

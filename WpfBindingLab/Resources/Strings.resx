@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+	<data name="MainWindow_Title" xml:space="preserve">
+    <value>WPF Binding Lab</value>
+  </data>
+	<data name="Tab_DefaultBinding" xml:space="preserve">
+    <value>Привязка по умолчанию</value>
+  </data>
+	<data name="Tab_OneTimeBinding" xml:space="preserve">
+    <value>Одноразовая привязка</value>
+  </data>
+	<data name="Tab_OneWayBinding" xml:space="preserve">
+    <value>Односторонние привязки</value>
+  </data>
+	<data name="Tab_Triggers" xml:space="preserve">
+    <value>Триггеры</value>
+  </data>
+	<data name="Tab_TwoWayBinding" xml:space="preserve">
+    <value>Двухсторонняя привязка</value>
+  </data>
+	<data name="Triggers_PropertyButton" xml:space="preserve">
+    <value>Наведи на меня мышку или нажми</value>
+  </data>
+	<data name="Triggers_Title" xml:space="preserve">
+    <value>Триггеры (Triggers) в WPF</value>
+  </data>
+	<data name="Triggers_ToggleAdmin" xml:space="preserve">
+    <value>Переключить Администратора</value>
+  </data>
+	<data name="Triggers_Subtitle" xml:space="preserve">
+    <value>Автоматическое изменение свойств при выполнении условий</value>
+  </data>
+	<data name="Triggers_Section1_Title" xml:space="preserve">
+    <value>1. Property Trigger (триггер свойств):</value>
+  </data>
+	<data name="Triggers_Section1_Description" xml:space="preserve">
+    <value>Реагирует на изменение свойств DependencyProperty элемента</value>
+  </data>
+	<data name="Triggers_WhatHappens" xml:space="preserve">
+    <value>Что здесь происходит:</value>
+  </data>
+	<data name="Triggers_Section1_Point1" xml:space="preserve">
+    <value>• При наведении мыши: цвет меняется на зелёный</value>
+  </data>
+	<data name="Triggers_Section1_Point2" xml:space="preserve">
+    <value>• При нажатии: цвет меняется на красный, кнопка уменьшается</value>
+  </data>
+	<data name="Triggers_Section1_Point3" xml:space="preserve">
+    <value>• Property Trigger работает со свойствами самого элемента (IsMouseOver, IsPressed)</value>
+  </data>
+	<data name="Triggers_Section2_Title" xml:space="preserve">
+    <value>2. Data Trigger (триггер данных):</value>
+  </data>
+	<data name="Triggers_Section2_Description" xml:space="preserve">
+    <value>Реагирует на изменение данных из привязки (Binding)</value>
+  </data>
+	<data name="Triggers_EnterText" xml:space="preserve">
+    <value>Введите текст: </value>
+  </data>
+	<data name="Triggers_Section2_Point1_Part1" xml:space="preserve">
+    <value>• Data Trigger проверяет </value>
+  </data>
+	<data name="Triggers_Section2_Point1_Part2" xml:space="preserve">
+    <value>данные из привязки</value>
+  </data>
+	<data name="Triggers_Section2_Point1_Part3" xml:space="preserve">
+    <value> (UserInput.Length)</value>
+  </data>
+	<data name="Triggers_Section2_Point2" xml:space="preserve">
+    <value>• Цвет меняется в зависимости от длины текста (красный = 0, жёлтый = 3, зелёный = 6)</value>
+  </data>
+	<data name="Triggers_Section2_Point3" xml:space="preserve">
+    <value>• Связь с ViewModel: при изменении UserInput → триггер срабатывает</value>
+  </data>
+	<data name="Triggers_Section3_Title" xml:space="preserve">
+    <value>3. MultiDataTrigger (мульти-триггер данных):</value>
+  </data>
+	<data name="Triggers_Section3_Description" xml:space="preserve">
+    <value>Срабатывает при выполнении НЕСКОЛЬКИХ условий одновременно</value>
+  </data>
+	<data name="Triggers_Admin" xml:space="preserve">
+    <value>Администратор</value>
+  </data>
+	<data name="Triggers_Active" xml:space="preserve">
+    <value>Активный</value>
+  </data>
+	<data name="Triggers_SpecialButton" xml:space="preserve">
+    <value>Специальная кнопка</value>
+  </data>
+	<data name="Triggers_AdminActive" xml:space="preserve">
+    <value>⭐ Админ активен!</value>
+  </data>
+	<data name="Triggers_Section3_Point1_Part1" xml:space="preserve">
+    <value>• MultiDataTrigger проверяет </value>
+  </data>
+	<data name="Triggers_Section3_Point1_Part2" xml:space="preserve">
+    <value>несколько условий</value>
+  </data>
+	<data name="Triggers_Section3_Point1_Part3" xml:space="preserve">
+    <value> из ViewModel</value>
+  </data>
+	<data name="Triggers_Section3_Point2" xml:space="preserve">
+    <value>• Кнопка становится "золотой" только если ОБА флажка включены</value>
+  </data>
+	<data name="Triggers_Section3_Point3" xml:space="preserve">
+    <value>• Пример реального использования: особые права доступа</value>
+  </data>
+	<data name="Triggers_Section4_Title" xml:space="preserve">
+    <value>4. Event Trigger (триггер событий):</value>
+  </data>
+	<data name="Triggers_Section4_Description" xml:space="preserve">
+    <value>Срабатывает при возникновении события, часто с анимацией</value>
+  </data>
+	<data name="Triggers_ClickMe" xml:space="preserve">
+    <value>Кликни меня! (счёт: 0)</value>
+  </data>
+	<data name="Triggers_ClickCounter" xml:space="preserve">
+    <value>Счётчик кликов:</value>
+  </data>
+	<data name="Triggers_Section4_Point1_Part1" xml:space="preserve">
+    <value>• Event Trigger срабатывает на </value>
+  </data>
+	<data name="Triggers_Section4_Point1_Part2" xml:space="preserve">
+    <value>события</value>
+  </data>
+	<data name="Triggers_Section4_Point1_Part3" xml:space="preserve">
+    <value> (MouseEnter, Click)</value>
+  </data>
+	<data name="Triggers_Section4_Point2" xml:space="preserve">
+    <value>• При наведении: плавное изменение цвета за 0.3 секунды</value>
+  </data>
+	<data name="Triggers_Section4_Point3" xml:space="preserve">
+    <value>• При клике: анимация увеличения/уменьшения</value>
+  </data>
+	<data name="Triggers_Section4_Point4" xml:space="preserve">
+    <value>• Data Trigger меняет цвет индикатора в зависимости от счётчика</value>
+  </data>
+	<data name="Triggers_ToggleActive" xml:space="preserve">
+    <value>Переключить Активность</value>
+  </data>
+	<data name="Triggers_ResetAll" xml:space="preserve">
+    <value>Сбросить всё</value>
+  </data>
+	<data name="Common_PressTab" xml:space="preserve">
+    <value>Нажмите Tab для применения изменений</value>
+  </data>
+	<data name="Default_Title" xml:space="preserve">
+    <value>Привязка по умолчанию (Default Binding)</value>
+  </data>
+	<data name="Default_PeterName" xml:space="preserve">
+    <value>Питер Паркер</value>
+  </data>
+	<data name="Default_TextBox_Title" xml:space="preserve">
+    <value>TextBox (привязка по умолчанию = TwoWay):</value>
+  </data>
+	<data name="Default_TextBox_Help" xml:space="preserve">
+    <value>По умолчанию Mode=TwoWay - можно редактировать</value>
+  </data>
+	<data name="Default_TextBlock_Title" xml:space="preserve">
+    <value>TextBlock (привязка по умолчанию = OneWay):</value>
+  </data>
+	<data name="Default_TextBlock_Help" xml:space="preserve">
+    <value>По умолчанию Mode=OneWay - только чтение</value>
+  </data>
+	<data name="Default_CurrentValue_Title" xml:space="preserve">
+    <value>Текущее значение свойства в ViewModel:</value>
+  </data>
+	<data name="Default_CurrentValue_Help" xml:space="preserve">
+    <value>Это значение видит ViewModel</value>
+  </data>
+	<data name="TwoWay_Title" xml:space="preserve">
+    <value>Двухсторонняя привязка (TwoWay Binding)</value>
+  </data>
+	<data name="TwoWay_LeftSpider" xml:space="preserve">
+    <value>Паук слева:</value>
+  </data>
+	<data name="TwoWay_RightSpider" xml:space="preserve">
+    <value>Паук справа:</value>
+  </data>
+	<data name="TwoWay_BoundToSpiderText" xml:space="preserve">
+    <value>Привязано к: SpiderText</value>
+  </data>
+	<data name="TwoWay_CurrentValue_Title" xml:space="preserve">
+    <value>Текущее значение свойства SpiderText в ViewModel:</value>
+  </data>
+	<data name="TwoWay_CurrentValue_Help" xml:space="preserve">
+    <value>Это значение видит ViewModel</value>
+  </data>
+	<data name="TwoWay_Reset" xml:space="preserve">
+    <value>Сбросить текст</value>
+  </data>
+	<data name="TwoWay_ChangeFromCode" xml:space="preserve">
+    <value>Изменить свойство из кода</value>
+  </data>
+	<data name="OneWay_Title" xml:space="preserve">
+    <value>Односторонние привязки (OneWay Binding)</value>
+  </data>
+	<data name="OneWay_Subtitle" xml:space="preserve">
+    <value>Элементы только для отображения ( ViewModel --&gt; View)</value>
+  </data>
+	<data name="OneWay_Section1_Title" xml:space="preserve">
+    <value>1. TextBlock (только чтение):</value>
+  </data>
+	<data name="OneWay_Section1_Help1" xml:space="preserve">
+    <value>Mode=OneWay - данные только из ViewModel</value>
+  </data>
+	<data name="OneWay_Section1_Help2" xml:space="preserve">
+    <value>Нельзя изменить через интерфейс</value>
+  </data>
+	<data name="OneWay_Section2_Title" xml:space="preserve">
+    <value>2. ProgressBar (только отображение прогресса):</value>
+  </data>
+	<data name="OneWay_Section2_CurrentValue_Format" xml:space="preserve">
+    <value>Текущее значение: {0}%</value>
+  </data>
+	<data name="OneWay_Section2_Help1" xml:space="preserve">
+    <value>Mode=OneWay - показывает прогресс из ViewModel</value>
+  </data>
+	<data name="OneWay_Section2_Help2" xml:space="preserve">
+    <value>Нельзя перемещать мышкой (только отображение)</value>
+  </data>
+	<data name="OneWay_Section3_Title" xml:space="preserve">
+    <value>3. Динамический статус (данные меняются в ViewModel):</value>
+  </data>
+	<data name="OneWay_Section3_LastUpdate_Format" xml:space="preserve">
+    <value>Последнее обновление: {0:HH:mm:ss}</value>
+  </data>
+	<data name="OneWay_Section3_Help" xml:space="preserve">
+    <value>Оба свойства (StatusMessage и StatusColor) привязаны как OneWay</value>
+  </data>
+	<data name="OneWay_Section4_Title" xml:space="preserve">
+    <value>4. Сравнение: Slider (TwoWay) vs ProgressBar (OneWay):</value>
+  </data>
+	<data name="OneWay_Section4_SliderTitle" xml:space="preserve">
+    <value>Slider (TwoWay):</value>
+  </data>
+	<data name="OneWay_Section4_SliderHelp" xml:space="preserve">
+    <value>Можно двигать --&gt; меняет свойство</value>
+  </data>
+	<data name="OneWay_Section4_ProgressTitle" xml:space="preserve">
+    <value>ProgressBar (OneWay):</value>
+  </data>
+	<data name="OneWay_Section4_ProgressHelp" xml:space="preserve">
+    <value>Только показывает значение</value>
+  </data>
+	<data name="OneWay_Section4_Summary" xml:space="preserve">
+    <value>Slider меняет ProgressValue → ProgressBar автоматически обновляется</value>
+  </data>
+	<data name="OneWay_ChangeStatus" xml:space="preserve">
+    <value>Изменить статус (ViewModel → View)</value>
+  </data>
+	<data name="OneWay_ResetValues" xml:space="preserve">
+    <value>Сбросить значения</value>
+  </data>
+	<data name="OneTime_Title" xml:space="preserve">
+    <value>OneTime Binding Demo</value>
+  </data>
+	<data name="OneTime_CurrentValue_Title" xml:space="preserve">
+    <value>Текущее значение в ViewModel:</value>
+  </data>
+	<data name="OneTime_TextBox_Title" xml:space="preserve">
+    <value>TextBox с OneTime привязкой:</value>
+  </data>
+	<data name="OneTime_TextBox_Help" xml:space="preserve">
+    <value>Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически</value>
+  </data>
+	<data name="OneTime_ChangeValue" xml:space="preserve">
+    <value>Изменить значение в VM</value>
+  </data>
+	<data name="OneTime_UpdateTextBox" xml:space="preserve">
+    <value>Обновить TextBox вручную</value>
+  </data>
+</root>

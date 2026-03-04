@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 
 namespace WpfBindingLab.ViewModels
 {
@@ -8,32 +8,48 @@ namespace WpfBindingLab.ViewModels
 
         public MainViewModel()
         {
-            // Создаем вкладки
+            InitializeTabs();
+        }
+
+        private void InitializeTabs()
+        {
+            Tabs.Clear();
+
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Привязка по умолчанию",
+                LocKey = "Tab_DefaultBinding",
+                Header = Localization.GetString("Tab_DefaultBinding"),
                 ViewModel = new DefaultBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Двухсторонняя привязка",
+                LocKey = "Tab_TwoWayBinding",
+                Header = Localization.GetString("Tab_TwoWayBinding"),
                 ViewModel = new TwoWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Одноразовая привязка",
+                LocKey = "Tab_OneTimeBinding",
+                Header = Localization.GetString("Tab_OneTimeBinding"),
                 ViewModel = new OneTimeBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Односторонние привязки",
+                LocKey = "Tab_OneWayBinding",
+                Header = Localization.GetString("Tab_OneWayBinding"),
                 ViewModel = new OneWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Триггеры",
+                LocKey = "Tab_Triggers",
+                Header = Localization.GetString("Tab_Triggers"),
                 ViewModel = new TriggersViewModel()
             });
+        }
+
+        public void RefreshLocalization()
+        {
+            InitializeTabs();
         }
     }
 
@@ -45,6 +61,13 @@ namespace WpfBindingLab.ViewModels
         {
             get => _header;
             set => SetField(ref _header, value);
+        }
+
+        private string _locKey;
+        public string LocKey
+        {
+            get => _locKey;
+            set => SetField(ref _locKey, value);
         }
 
         private ViewModelBase _viewModel;

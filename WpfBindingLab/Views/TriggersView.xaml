@@ -1,9 +1,10 @@
-﻿<UserControl x:Class="WpfBindingLab.Views.TriggersView"
+<UserControl x:Class="WpfBindingLab.Views.TriggersView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:WpfBindingLab.Views"
+             xmlns:loc="clr-namespace:WpfBindingLab"
              mc:Ignorable="d"
              d:DesignHeight="700"
              d:DesignWidth="900">
@@ -13,7 +14,7 @@
             <StackPanel Margin="20">
 
                 <!-- Заголовок -->
-                <TextBlock Text="Триггеры (Triggers) в WPF"
+                <TextBlock Text="{loc:Loc Triggers_Title}"
                            FontSize="22"
                            FontWeight="Bold"
                            Margin="0,0,0,20"
@@ -21,7 +22,7 @@
                            Foreground="DarkBlue" />
 
                 <!-- Пояснение -->
-                <TextBlock Text="Автоматическое изменение свойств при выполнении условий"
+                <TextBlock Text="{loc:Loc Triggers_Subtitle}"
                            FontSize="14"
                            TextAlignment="Center"
                            Margin="0,0,0,30"
@@ -36,18 +37,18 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="1. Property Trigger (триггер свойств):"
+                        <TextBlock Text="{loc:Loc Triggers_Section1_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="Purple"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Реагирует на изменение свойств DependencyProperty элемента"
+                        <TextBlock Text="{loc:Loc Triggers_Section1_Description}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
                         <!-- Кнопка с Property Trigger -->
-                        <Button Content="Наведи на меня мышку или нажми"
+                        <Button Content="{loc:Loc Triggers_PropertyButton}"
                                 Height="40"
                                 Width="300"
                                 HorizontalAlignment="Center"
@@ -101,13 +102,13 @@
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
                                    FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_WhatHappens}" />
                             <LineBreak />
-                            • При наведении мыши: цвет меняется на зеленый
+                            <Run Text="{loc:Loc Triggers_Section1_Point1}" />
                             <LineBreak />
-                            • При нажатии: цвет меняется на красный, кнопка уменьшается
+                            <Run Text="{loc:Loc Triggers_Section1_Point2}" />
                             <LineBreak />
-                            • Property Trigger работает со свойствами самого элемента (IsMouseOver, IsPressed)
+                            <Run Text="{loc:Loc Triggers_Section1_Point3}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -120,13 +121,13 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="2. Data Trigger (триггер данных):"
+                        <TextBlock Text="{loc:Loc Triggers_Section2_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkBlue"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Реагирует на изменение данных из привязки (Binding)"
+                        <TextBlock Text="{loc:Loc Triggers_Section2_Description}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
@@ -134,7 +135,7 @@
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center"
                                     Margin="0,10">
-                            <TextBlock Text="Введите текст: "
+                            <TextBlock Text="{loc:Loc Triggers_EnterText}"
                                        VerticalAlignment="Center" />
                             <TextBox Text="{Binding UserInput, UpdateSourceTrigger=PropertyChanged}"
                                      Width="200"
@@ -174,13 +175,15 @@
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
                                    FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_WhatHappens}" />
                             <LineBreak />
-                            • Data Trigger проверяет <Run FontWeight="Bold">данные из привязки</Run> (UserInput.Length)
+                            <Run Text="{loc:Loc Triggers_Section2_Point1_Part1}" />
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_Section2_Point1_Part2}" />
+                            <Run Text="{loc:Loc Triggers_Section2_Point1_Part3}" />
                             <LineBreak />
-                            • Цвет меняется в зависимости от длины текста (красный = 0, желтый = 3, зеленый = 6)
+                            <Run Text="{loc:Loc Triggers_Section2_Point2}" />
                             <LineBreak />
-                            • Связь с ViewModel: при изменении UserInput → триггер срабатывает
+                            <Run Text="{loc:Loc Triggers_Section2_Point3}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -193,13 +196,13 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="3. MultiDataTrigger (мульти-триггер данных):"
+                        <TextBlock Text="{loc:Loc Triggers_Section3_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkGreen"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Срабатывает при выполнении НЕСКОЛЬКИХ условий одновременно"
+                        <TextBlock Text="{loc:Loc Triggers_Section3_Description}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
@@ -207,18 +210,18 @@
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center"
                                     Margin="0,10">
-                            <CheckBox Content="Администратор"
+                            <CheckBox Content="{loc:Loc Triggers_Admin}"
                                       IsChecked="{Binding IsAdmin}"
                                       Margin="10"
                                       VerticalAlignment="Center" />
-                            <CheckBox Content="Активный"
+                            <CheckBox Content="{loc:Loc Triggers_Active}"
                                       IsChecked="{Binding IsActive}"
                                       Margin="10"
                                       VerticalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Кнопка с MultiDataTrigger -->
-                        <Button Content="Специальная кнопка"
+                        <Button Content="{loc:Loc Triggers_SpecialButton}"
                                 Height="40"
                                 Width="250"
                                 HorizontalAlignment="Center"
@@ -243,7 +246,7 @@
                                             <Setter Property="FontWeight"
                                                     Value="Bold" />
                                             <Setter Property="Content"
-                                                    Value="⭐ Админ активен!" />
+                                                    Value="{loc:Loc Triggers_AdminActive}" />
                                         </MultiDataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -253,13 +256,15 @@
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
                                    FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_WhatHappens}" />
                             <LineBreak />
-                            • MultiDataTrigger проверяет <Run FontWeight="Bold">несколько условий</Run> из ViewModel
+                            <Run Text="{loc:Loc Triggers_Section3_Point1_Part1}" />
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_Section3_Point1_Part2}" />
+                            <Run Text="{loc:Loc Triggers_Section3_Point1_Part3}" />
                             <LineBreak />
-                            • Кнопка становится "золотой" только если ОБА флажка включены
+                            <Run Text="{loc:Loc Triggers_Section3_Point2}" />
                             <LineBreak />
-                            • Пример реального использования: особые права доступа
+                            <Run Text="{loc:Loc Triggers_Section3_Point3}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -272,18 +277,18 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="4. Event Trigger (триггер событий):"
+                        <TextBlock Text="{loc:Loc Triggers_Section4_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkOrange"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Срабатывает при возникновении события, часто с анимацией"
+                        <TextBlock Text="{loc:Loc Triggers_Section4_Description}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
                         <!-- Кнопка с Event Trigger и анимацией -->
-                        <Button Content="Кликни меня! (счёт: 0)"
+                        <Button Content="{loc:Loc Triggers_ClickMe}"
                                 Height="50"
                                 Width="200"
                                 HorizontalAlignment="Center"
@@ -339,7 +344,7 @@
 
                         <TextBlock HorizontalAlignment="Center"
                                    Margin="0,10">
-                            <Run Text="Счётчик кликов:" />
+                            <Run Text="{loc:Loc Triggers_ClickCounter}" />
                             <Run Text="{Binding ClickCount}"
                                  FontWeight="Bold" />
                         </TextBlock>
@@ -386,15 +391,17 @@
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
                                    FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_WhatHappens}" />
                             <LineBreak />
-                            • Event Trigger срабатывает на <Run FontWeight="Bold">события</Run> (MouseEnter, Click)
+                            <Run Text="{loc:Loc Triggers_Section4_Point1_Part1}" />
+                            <Run FontWeight="Bold" Text="{loc:Loc Triggers_Section4_Point1_Part2}" />
+                            <Run Text="{loc:Loc Triggers_Section4_Point1_Part3}" />
                             <LineBreak />
-                            • При наведении: плавное изменение цвета за 0.3 секунды
+                            <Run Text="{loc:Loc Triggers_Section4_Point2}" />
                             <LineBreak />
-                            • При клике: анимация увеличения/уменьшения
+                            <Run Text="{loc:Loc Triggers_Section4_Point3}" />
                             <LineBreak />
-                            • Data Trigger меняет цвет индикатора в зависимости от счётчика
+                            <Run Text="{loc:Loc Triggers_Section4_Point4}" />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -403,21 +410,21 @@
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             Margin="0,20,0,0">
-                    <Button Content="Переключить Администратора"
+                    <Button Content="{loc:Loc Triggers_ToggleAdmin}"
                             Click="ToggleAdmin_Click"
                             Margin="10"
                             Padding="15,10"
                             Background="LightBlue"
                             FontWeight="Bold" />
 
-                    <Button Content="Переключить Активность"
+                    <Button Content="{loc:Loc Triggers_ToggleActive}"
                             Click="ToggleActive_Click"
                             Margin="10"
                             Padding="15,10"
                             Background="LightGreen"
                             FontWeight="Bold" />
 
-                    <Button Content="Сбросить всё"
+                    <Button Content="{loc:Loc Triggers_ResetAll}"
                             Click="ResetAll_Click"
                             Margin="10"
                             Padding="15,10"
