@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using CodingSeb.Localization;
 
 namespace WpfBindingLab.Views
 {
@@ -30,15 +31,12 @@ namespace WpfBindingLab.Views
             var vm = (ViewModels.OneTimeBindingViewModel)DataContext;
 
             // Меняем значение
-            vm.Message = $"Я был Питер-Паркером в: {DateTime.Now:T}";
+            vm.Message = string.Format(Loc.Tr("Vm.OneTime.WasPeterAt"), DateTime.Now);
 
             // Показываем что произошло
             MessageBox.Show(
-                $"Значение в ViewModel изменено!\n" +
-                $"Сейчас в ViewModel: {vm.Message}\n\n" +
-                "Верхний TextBlock обновился\n" +
-                "Нижний TextBox НЕ обновился",
-                "OneTime Demo",
+                string.Format(Loc.Tr("Msg.OneTime.ValueChanged.Body"), vm.Message),
+                Loc.Tr("Msg.OneTime.ValueChanged.Title"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
@@ -52,9 +50,8 @@ namespace WpfBindingLab.Views
             // Показываем результат
             var vm = (ViewModels.OneTimeBindingViewModel)DataContext;
             MessageBox.Show(
-                $"TextBox обновлен вручную!\n" +
-                $"Теперь показывает: {vm.Message}",
-                "Ручное обновление",
+                string.Format(Loc.Tr("Msg.OneTime.Updated.Body"), vm.Message),
+                Loc.Tr("Msg.OneTime.Updated.Title"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }

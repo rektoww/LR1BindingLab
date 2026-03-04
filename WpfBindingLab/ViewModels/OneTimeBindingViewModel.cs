@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CodingSeb.Localization;
 
 namespace WpfBindingLab.ViewModels
 {
     public class OneTimeBindingViewModel : ViewModelBase
     {
-        private string _message = "Изначальное значение";
+        private string _message = Loc.Tr("Vm.OneTime.Initial");
         public string Message
         {
             get => _message;

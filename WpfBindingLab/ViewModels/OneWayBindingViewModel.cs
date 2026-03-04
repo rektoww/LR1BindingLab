@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Windows.Media;
+using CodingSeb.Localization;
 
 namespace WpfBindingLab.ViewModels
 {
     public class OneWayBindingViewModel : ViewModelBase
     {
         // 1. Текст только для чтения
-        private string _readOnlyText = "Этот текст можно только читать";
+        private string _readOnlyText = Loc.Tr("Vm.OneWay.ReadOnlyText");
         public string ReadOnlyText
         {
             get => _readOnlyText;
@@ -22,7 +23,7 @@ namespace WpfBindingLab.ViewModels
         }
 
         // 3. Статус (может меняться из кода)
-        private string _statusMessage = "Готов к работе";
+        private string _statusMessage = Loc.Tr("Vm.OneWay.StatusReady");
         public string StatusMessage
         {
             get => _statusMessage;
@@ -48,14 +49,14 @@ namespace WpfBindingLab.ViewModels
         // Метод для изменения статуса (имитация работы)
         public void ChangeStatus()
         {
-            StatusMessage = "Выполняется обработка...";
+            StatusMessage = Loc.Tr("Vm.OneWay.StatusProcessing");
             StatusColor = Brushes.Orange;
             ProgressValue = 25;
 
             // Через секунду "завершаем" работу
             System.Threading.Tasks.Task.Delay(1000).ContinueWith(_ =>
             {
-                StatusMessage = "Работа завершена!";
+                StatusMessage = Loc.Tr("Vm.OneWay.StatusDone");
                 StatusColor = Brushes.Blue;
                 ProgressValue = 100;
                 LastUpdate = DateTime.Now;
@@ -65,9 +66,9 @@ namespace WpfBindingLab.ViewModels
         // Метод для сброса
         public void ResetValues()
         {
-            ReadOnlyText = "Этот текст можно только читать";
+            ReadOnlyText = Loc.Tr("Vm.OneWay.ReadOnlyText");
             ProgressValue = 65;
-            StatusMessage = "Готов к работе";
+            StatusMessage = Loc.Tr("Vm.OneWay.StatusReady");
             StatusColor = Brushes.Green;
             LastUpdate = DateTime.Now;
         }

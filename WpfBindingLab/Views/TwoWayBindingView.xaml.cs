@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
+using CodingSeb.Localization;
 
 namespace WpfBindingLab.Views
 {
@@ -14,13 +15,13 @@ namespace WpfBindingLab.Views
         private void ResetButton_Click(object sender, RoutedEventArgs e)
         {
             var vm = (ViewModels.TwoWayBindingViewModel)DataContext;
-            vm.SpiderText = "Я - Человек-паук";
+            vm.SpiderText = Loc.Tr("Vm.TwoWay.SpiderText");
         }
 
         private void ChangeProperty_Click(object sender, RoutedEventArgs e)
         {
             var vm = (ViewModels.TwoWayBindingViewModel)DataContext;
-            vm.SpiderText = $"Изменено в {DateTime.Now:T}";
+            vm.SpiderText = string.Format(Loc.Tr("Vm.TwoWay.ChangedAt"), DateTime.Now);
         }
     }
 }

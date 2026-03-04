@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CodingSeb.Localization;
 
 namespace WpfBindingLab.ViewModels
 {
     public class DefaultBindingViewModel : ViewModelBase
     {
-        private string _peterParkerText = "Ты - Питер Паркер";
+        private string _peterParkerText = Loc.Tr("Vm.Default.PeterParkerText");
         public string PeterParkerText
         {
             get => _peterParkerText;

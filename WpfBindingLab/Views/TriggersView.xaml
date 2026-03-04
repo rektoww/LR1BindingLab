@@ -5,15 +5,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:WpfBindingLab.Views"
              mc:Ignorable="d"
-             d:DesignHeight="700"
-             d:DesignWidth="900">
+             d:DesignWidth="900"
+             Height="815">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid Background="White">
             <StackPanel Margin="20">
 
                 <!-- Заголовок -->
-                <TextBlock Text="Триггеры (Triggers) в WPF"
+                <TextBlock Text="{Tr 'Triggers.Title'}"
                            FontSize="22"
                            FontWeight="Bold"
                            Margin="0,0,0,20"
@@ -169,7 +169,7 @@
                                     </Style>
                                 </TextBox.Style>
                             </TextBox>
-                        </StackPanel>                        
+                        </StackPanel>
 
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
@@ -345,43 +345,6 @@
                         </TextBlock>
 
                         <!-- Индикатор с DataTrigger на основе счётчика -->
-                        <Border Height="20"
-                                Width="300"
-                                Background="LightGray"
-                                HorizontalAlignment="Center"
-                                Margin="0,10"
-                                CornerRadius="10">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background"
-                                            Value="LightGray" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding ClickCount}"
-                                                     Value="0">
-                                            <Setter Property="Background"
-                                                    Value="LightGray" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding ClickCount}"
-                                                     Value="1">
-                                            <Setter Property="Background"
-                                                    Value="LightGreen" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding ClickCount}"
-                                                     Value="5">
-                                            <Setter Property="Background"
-                                                    Value="Orange" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding ClickCount}"
-                                                     Value="10">
-                                            <Setter Property="Background"
-                                                    Value="Red" />
-                                            <Setter Property="Width"
-                                                    Value="400" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                        </Border>
 
                         <TextBlock Margin="0,10,0,0"
                                    TextWrapping="Wrap"
@@ -393,8 +356,6 @@
                             • При наведении: плавное изменение цвета за 0.3 секунды
                             <LineBreak />
                             • При клике: анимация увеличения/уменьшения
-                            <LineBreak />
-                            • Data Trigger меняет цвет индикатора в зависимости от счётчика
                         </TextBlock>
                     </StackPanel>
                 </Border>

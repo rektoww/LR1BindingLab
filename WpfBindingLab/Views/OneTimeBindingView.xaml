@@ -13,7 +13,7 @@
                     Width="400">
 
             <!-- Заголовок -->
-            <TextBlock Text="OneTime Binding Demo"
+            <TextBlock Text="{Tr 'OneTime.Title'}"
                        FontSize="18"
                        FontWeight="Bold"
                        Foreground="DarkBlue"
@@ -26,7 +26,7 @@
                     Padding="10"
                     Background="AliceBlue">
                 <StackPanel>
-                    <TextBlock Text="Текущее значение в ViewModel:"
+                    <TextBlock Text="{Tr 'OneTime.CurrentValueTitle'}"
                                FontWeight="Bold" />
                     <TextBlock x:Name="ViewModelValueText"
                                Text="{Binding Message}"
@@ -36,7 +36,7 @@
             </Border>
 
             <!-- OneTime TextBox -->
-            <TextBlock Text="TextBox с OneTime привязкой:"
+            <TextBlock Text="{Tr 'OneTime.TextBoxTitle'}"
                        Margin="0,20,0,5"
                        FontWeight="Bold" />
 
@@ -48,7 +48,7 @@
                      BorderThickness="2"
                      HorizontalContentAlignment="Center" />
 
-            <TextBlock Text="Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически"
+            <TextBlock Text="{Tr 'OneTime.Explain'}"
                        FontStyle="Italic"
                        Foreground="Gray"
                        TextWrapping="Wrap"
@@ -58,13 +58,13 @@
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center"
                         Margin="0,20">
-                <Button Content="Изменить значение в VM"
+                <Button Content="{Tr 'OneTime.BtnChangeVm'}"
                         Click="ChangeValue_Click"
                         Margin="5"
                         Padding="15,8"
                         Background="LightGreen" />
 
-                <Button Content="Обновить TextBox вручную"
+                <Button Content="{Tr 'OneTime.BtnUpdateTextBox'}"
                         Click="UpdateTextBox_Click"
                         Margin="5"
                         Padding="15,8"

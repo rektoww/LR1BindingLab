@@ -26,5 +26,20 @@ namespace WpfBindingLab.Properties
                 return defaultInstance;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("ru")]
+        public string LanguageId
+        {
+            get
+            {
+                return ((string)(this["LanguageId"]));
+            }
+            set
+            {
+                this["LanguageId"] = value;
+            }
+        }
     }
 }

@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfBindingLab.ViewModels;
+using CodingSeb.Localization;
 
 namespace WpfBindingLab
 {
@@ -25,6 +26,11 @@ namespace WpfBindingLab
         {
             InitializeComponent();
             DataContext = new MainViewModel();
+        }
+
+        private void LanguageComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {            
+            LanguagePreference.Save(Loc.Instance.CurrentLanguage);
         }
     }
 }

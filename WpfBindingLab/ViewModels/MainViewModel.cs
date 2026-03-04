@@ -11,27 +11,27 @@ namespace WpfBindingLab.ViewModels
             // Создаем вкладки
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Привязка по умолчанию",
+                HeaderTextId = "Tabs.Default",
                 ViewModel = new DefaultBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Двухсторонняя привязка",
+                HeaderTextId = "Tabs.TwoWay",
                 ViewModel = new TwoWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Одноразовая привязка",
+                HeaderTextId = "Tabs.OneTime",
                 ViewModel = new OneTimeBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Односторонние привязки",
+                HeaderTextId = "Tabs.OneWay",
                 ViewModel = new OneWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Триггеры",
+                HeaderTextId = "Tabs.Triggers",
                 ViewModel = new TriggersViewModel()
             });
         }
@@ -40,11 +40,11 @@ namespace WpfBindingLab.ViewModels
     // Модель для вкладки
     public class TabItemViewModel : ViewModelBase
     {
-        private string _header;
-        public string Header
+        private string _headerTextId;
+        public string HeaderTextId
         {
-            get => _header;
-            set => SetField(ref _header, value);
+            get => _headerTextId;
+            set => SetField(ref _headerTextId, value);
         }
 
         private ViewModelBase _viewModel;

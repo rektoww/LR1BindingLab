@@ -1,0 +1,499 @@
+{
+    "MainWindow.Title": {
+        "ru": "WPF Binding Lab",
+        "en": "WPF Binding Lab",
+        "de": "WPF-Binding-Labor",
+        "es": "Laboratorio de enlaces WPF"
+    },
+    "Common.Language": {
+        "ru": "Язык:",
+        "en": "Language:",
+        "de": "Sprache:",
+        "es": "Idioma:"
+    },
+    "Lang.ru": {
+        "ru": "Русский",
+        "en": "Russian",
+        "de": "Russisch",
+        "es": "Ruso"
+    },
+    "Lang.en": {
+        "ru": "Английский",
+        "en": "English",
+        "de": "Englisch",
+        "es": "Inglés"
+    },
+    "Lang.de": {
+        "ru": "Немецкий",
+        "en": "German",
+        "de": "Deutsch",
+        "es": "Alemán"
+    },
+    "Lang.es": {
+        "ru": "Испанский",
+        "en": "Spanish",
+        "de": "Spanisch",
+        "es": "Español"
+    },
+
+    "Tabs.Default": {
+        "ru": "Привязка по умолчанию",
+        "en": "Default binding",
+        "de": "Standardbindung",
+        "es": "Enlace predeterminado"
+    },
+    "Tabs.TwoWay": {
+        "ru": "Двухсторонняя привязка",
+        "en": "Two-way binding",
+        "de": "Zweiweg-Bindung",
+        "es": "Enlace bidireccional"
+    },
+    "Tabs.OneTime": {
+        "ru": "Одноразовая привязка",
+        "en": "One-time binding",
+        "de": "Einmalige Bindung",
+        "es": "Enlace de una sola vez"
+    },
+    "Tabs.OneWay": {
+        "ru": "Односторонние привязки",
+        "en": "One-way bindings",
+        "de": "Einweg-Bindungen",
+        "es": "Enlaces unidireccionales"
+    },
+    "Tabs.Triggers": {
+        "ru": "Триггеры",
+        "en": "Triggers",
+        "de": "Trigger",
+        "es": "Disparadores"
+    },
+
+    "Default.Title": {
+        "ru": "Привязка по умолчанию (Default Binding)",
+        "en": "Default binding",
+        "de": "Standardbindung",
+        "es": "Enlace predeterminado"
+    },
+    "Common.PressTab": {
+        "ru": "Нажмите Tab для применения изменений",
+        "en": "Press Tab to apply changes",
+        "de": "Drücken Sie Tab, um Änderungen zu übernehmen",
+        "es": "Pulsa Tab para aplicar los cambios"
+    },
+    "Default.PeterParkerName": {
+        "ru": "Питер Паркер",
+        "en": "Peter Parker",
+        "de": "Peter Parker",
+        "es": "Peter Parker"
+    },
+    "Default.TextBoxLabel": {
+        "ru": "TextBox (привязка по умолчанию = TwoWay):",
+        "en": "TextBox (default binding = TwoWay):",
+        "de": "TextBox (Standardbindung = TwoWay):",
+        "es": "TextBox (enlace predeterminado = TwoWay):"
+    },
+    "Default.ModeTwoWayExplain": {
+        "ru": "По умолчанию Mode=TwoWay - можно редактировать",
+        "en": "By default Mode=TwoWay — editable",
+        "de": "Standardmäßig Mode=TwoWay — bearbeitbar",
+        "es": "Por defecto Mode=TwoWay — editable"
+    },
+    "Default.TextBlockLabel": {
+        "ru": "TextBlock (привязка по умолчанию = OneWay):",
+        "en": "TextBlock (default binding = OneWay):",
+        "de": "TextBlock (Standardbindung = OneWay):",
+        "es": "TextBlock (enlace predeterminado = OneWay):"
+    },
+    "Default.ModeOneWayExplain": {
+        "ru": "По умолчанию Mode=OneWay - только чтение",
+        "en": "By default Mode=OneWay — read-only",
+        "de": "Standardmäßig Mode=OneWay — nur lesbar",
+        "es": "Por defecto Mode=OneWay — solo lectura"
+    },
+    "Default.CurrentValueTitle": {
+        "ru": "Текущее значение свойства в ViewModel:",
+        "en": "Current property value in ViewModel:",
+        "de": "Aktueller Eigenschaftswert im ViewModel:",
+        "es": "Valor actual de la propiedad en el ViewModel:"
+    },
+    "Common.ValueSeenByVM": {
+        "ru": "Это значение видит ViewModel",
+        "en": "This is the value the ViewModel sees",
+        "de": "Diesen Wert sieht das ViewModel",
+        "es": "Este es el valor que ve el ViewModel"
+    },
+
+    "TwoWay.Title": {
+        "ru": "Двухсторонняя привязка (TwoWay Binding)",
+        "en": "Two-way binding",
+        "de": "Zweiweg-Bindung",
+        "es": "Enlace bidireccional"
+    },
+    "TwoWay.LeftSpider": {
+        "ru": "Паук слева:",
+        "en": "Left spider:",
+        "de": "Linke Spinne:",
+        "es": "Araña izquierda:"
+    },
+    "TwoWay.RightSpider": {
+        "ru": "Паук справа:",
+        "en": "Right spider:",
+        "de": "Rechte Spinne:",
+        "es": "Araña derecha:"
+    },
+    "TwoWay.BoundToSpiderText": {
+        "ru": "Привязано к: SpiderText",
+        "en": "Bound to: SpiderText",
+        "de": "Gebunden an: SpiderText",
+        "es": "Vinculado a: SpiderText"
+    },
+    "TwoWay.CurrentValueTitle": {
+        "ru": "Текущее значение свойства SpiderText в ViewModel:",
+        "en": "Current SpiderText value in ViewModel:",
+        "de": "Aktueller SpiderText-Wert im ViewModel:",
+        "es": "Valor actual de SpiderText en el ViewModel:"
+    },
+    "TwoWay.ResetButton": {
+        "ru": "Сбросить текст",
+        "en": "Reset text",
+        "de": "Text zurücksetzen",
+        "es": "Restablecer texto"
+    },
+    "TwoWay.ChangeFromCode": {
+        "ru": "Изменить свойство из кода",
+        "en": "Change from code",
+        "de": "Aus Code ändern",
+        "es": "Cambiar desde código"
+    },
+
+    "OneWay.Title": {
+        "ru": "Односторонние привязки (OneWay Binding)",
+        "en": "One-way bindings",
+        "de": "Einweg-Bindungen",
+        "es": "Enlaces unidireccionales"
+    },
+    "OneWay.Explanation": {
+        "ru": "Элементы только для отображения ( ViewModel --> View)",
+        "en": "Display-only elements (ViewModel → View)",
+        "de": "Nur Anzeige (ViewModel → View)",
+        "es": "Elementos solo de visualización (ViewModel → View)"
+    },
+    "OneWay.S1.Title": {
+        "ru": "1. TextBlock (только чтение):",
+        "en": "1. TextBlock (read-only):",
+        "de": "1. TextBlock (nur lesbar):",
+        "es": "1. TextBlock (solo lectura):"
+    },
+    "OneWay.S1.ModeExplain": {
+        "ru": "Mode=OneWay - данные только из ViewModel",
+        "en": "Mode=OneWay — data only from ViewModel",
+        "de": "Mode=OneWay — Daten nur aus dem ViewModel",
+        "es": "Mode=OneWay — datos solo desde el ViewModel"
+    },
+    "OneWay.S1.CantChange": {
+        "ru": "Нельзя изменить через интерфейс",
+        "en": "Can't be changed via UI",
+        "de": "Kann nicht über die UI geändert werden",
+        "es": "No se puede cambiar desde la interfaz"
+    },
+    "OneWay.S2.Title": {
+        "ru": "2. ProgressBar (только отображение прогресса):",
+        "en": "2. ProgressBar (display only):",
+        "de": "2. ProgressBar (nur Anzeige):",
+        "es": "2. ProgressBar (solo visualización):"
+    },
+    "OneWay.S2.CurrentValueFormat": {
+        "ru": "Текущее значение: {0}%",
+        "en": "Current value: {0}%",
+        "de": "Aktueller Wert: {0}%",
+        "es": "Valor actual: {0}%"
+    },
+    "OneWay.S2.ModeExplain": {
+        "ru": "Mode=OneWay - показывает прогресс из ViewModel",
+        "en": "Mode=OneWay — shows progress from ViewModel",
+        "de": "Mode=OneWay — zeigt Fortschritt aus dem ViewModel",
+        "es": "Mode=OneWay — muestra el progreso desde el ViewModel"
+    },
+    "OneWay.S2.CantDrag": {
+        "ru": "Нельзя перемещать мышкой (только отображение)",
+        "en": "Can't drag with mouse (display only)",
+        "de": "Nicht mit der Maus verschiebbar (nur Anzeige)",
+        "es": "No se puede arrastrar (solo visualización)"
+    },
+    "OneWay.S3.Title": {
+        "ru": "3. Динамический статус (данные меняются в ViewModel):",
+        "en": "3. Dynamic status (changes in ViewModel):",
+        "de": "3. Dynamischer Status (ändert sich im ViewModel):",
+        "es": "3. Estado dinámico (cambia en el ViewModel):"
+    },
+    "OneWay.S3.LastUpdateFormat": {
+        "ru": "Последнее обновление: {0:HH:mm:ss}",
+        "en": "Last update: {0:HH:mm:ss}",
+        "de": "Letztes Update: {0:HH:mm:ss}",
+        "es": "Última actualización: {0:HH:mm:ss}"
+    },
+    "OneWay.S3.BothPropsExplain": {
+        "ru": "Оба свойства (StatusMessage и StatusColor) привязаны как OneWay",
+        "en": "Both properties (StatusMessage and StatusColor) are OneWay",
+        "de": "Beide Eigenschaften (StatusMessage und StatusColor) sind OneWay",
+        "es": "Ambas propiedades (StatusMessage y StatusColor) son OneWay"
+    },
+    "OneWay.S4.Title": {
+        "ru": "4. Сравнение: Slider (TwoWay) vs ProgressBar (OneWay):",
+        "en": "4. Compare: Slider (TwoWay) vs ProgressBar (OneWay):",
+        "de": "4. Vergleich: Slider (TwoWay) vs ProgressBar (OneWay):",
+        "es": "4. Comparación: Slider (TwoWay) vs ProgressBar (OneWay):"
+    },
+    "OneWay.S4.SliderTitle": {
+        "ru": "Slider (TwoWay):",
+        "en": "Slider (TwoWay):",
+        "de": "Slider (TwoWay):",
+        "es": "Slider (TwoWay):"
+    },
+    "OneWay.S4.SliderCanMove": {
+        "ru": "Можно двигать --> меняет свойство",
+        "en": "You can move it → updates the property",
+        "de": "Kann bewegt werden → ändert die Eigenschaft",
+        "es": "Puedes moverlo → cambia la propiedad"
+    },
+    "OneWay.S4.ProgressBarTitle": {
+        "ru": "ProgressBar (OneWay):",
+        "en": "ProgressBar (OneWay):",
+        "de": "ProgressBar (OneWay):",
+        "es": "ProgressBar (OneWay):"
+    },
+    "OneWay.S4.ProgressBarReadOnly": {
+        "ru": "Только показывает значение",
+        "en": "Shows value only",
+        "de": "Zeigt nur den Wert",
+        "es": "Solo muestra el valor"
+    },
+    "OneWay.S4.SliderProgressExplain": {
+        "ru": "Slider меняет ProgressValue → ProgressBar автоматически обновляется",
+        "en": "Slider changes ProgressValue → ProgressBar updates automatically",
+        "de": "Slider ändert ProgressValue → ProgressBar aktualisiert automatisch",
+        "es": "El Slider cambia ProgressValue → ProgressBar se actualiza automáticamente"
+    },
+    "OneWay.ChangeStatusButton": {
+        "ru": "Изменить статус (ViewModel → View)",
+        "en": "Change status (ViewModel → View)",
+        "de": "Status ändern (ViewModel → View)",
+        "es": "Cambiar estado (ViewModel → View)"
+    },
+    "OneWay.ResetValuesButton": {
+        "ru": "Сбросить значения",
+        "en": "Reset values",
+        "de": "Werte zurücksetzen",
+        "es": "Restablecer valores"
+    },
+
+    "OneTime.Title": {
+        "ru": "OneTime Binding Demo",
+        "en": "One-time binding demo",
+        "de": "Einmalige Bindung Demo",
+        "es": "Demo de enlace OneTime"
+    },
+    "OneTime.CurrentValueTitle": {
+        "ru": "Текущее значение в ViewModel:",
+        "en": "Current value in ViewModel:",
+        "de": "Aktueller Wert im ViewModel:",
+        "es": "Valor actual en el ViewModel:"
+    },
+    "OneTime.TextBoxTitle": {
+        "ru": "TextBox с OneTime привязкой:",
+        "en": "TextBox with OneTime binding:",
+        "de": "TextBox mit OneTime-Bindung:",
+        "es": "TextBox con enlace OneTime:"
+    },
+    "OneTime.Explain": {
+        "ru": "Это OneTime binding. Загрузилось один раз и больше не обновляется автоматически",
+        "en": "This is OneTime binding. Loaded once and won't update automatically",
+        "de": "Das ist OneTime-Binding. Einmal geladen und aktualisiert nicht automatisch",
+        "es": "Esto es enlace OneTime. Se carga una vez y no se actualiza automáticamente"
+    },
+    "OneTime.BtnChangeVm": {
+        "ru": "Изменить значение в VM",
+        "en": "Change value in VM",
+        "de": "Wert im VM ändern",
+        "es": "Cambiar valor en VM"
+    },
+    "OneTime.BtnUpdateTextBox": {
+        "ru": "Обновить TextBox вручную",
+        "en": "Update TextBox manually",
+        "de": "TextBox manuell aktualisieren",
+        "es": "Actualizar TextBox manualmente"
+    },
+
+    "Msg.OneWay.Reset.Body": {
+        "ru": "Значения сброшены к исходным.\\n\\nОбратите внимание: все OneWay элементы обновились автоматически!",
+        "en": "Values were reset.\\n\\nNotice: all OneWay elements updated automatically!",
+        "de": "Werte wurden zurückgesetzt.\\n\\nHinweis: Alle OneWay-Elemente wurden automatisch aktualisiert!",
+        "es": "Valores restablecidos.\\n\\nNota: ¡todos los elementos OneWay se actualizaron automáticamente!"
+    },
+    "Msg.OneWay.Reset.Title": {
+        "ru": "OneWay Binding Demo",
+        "en": "OneWay binding demo",
+        "de": "OneWay-Binding Demo",
+        "es": "Demo de OneWay"
+    },
+
+    "Vm.Default.PeterParkerText": {
+        "ru": "Ты - Питер Паркер",
+        "en": "You are Peter Parker",
+        "de": "Du bist Peter Parker",
+        "es": "Eres Peter Parker"
+    },
+    "Vm.TwoWay.SpiderText": {
+        "ru": "Я - Человек-паук",
+        "en": "I am Spider-Man",
+        "de": "Ich bin Spider-Man",
+        "es": "Soy Spider-Man"
+    },
+    "Vm.TwoWay.ChangedAt": {
+        "ru": "Изменено в {0:T}",
+        "en": "Changed at {0:T}",
+        "de": "Geändert um {0:T}",
+        "es": "Cambiado a las {0:T}"
+    },
+
+    "Vm.OneWay.ReadOnlyText": {
+        "ru": "Этот текст можно только читать",
+        "en": "This text is read-only",
+        "de": "Dieser Text ist nur lesbar",
+        "es": "Este texto es de solo lectura"
+    },
+    "Vm.OneWay.StatusReady": {
+        "ru": "Готов к работе",
+        "en": "Ready",
+        "de": "Bereit",
+        "es": "Listo"
+    },
+    "Vm.OneWay.StatusProcessing": {
+        "ru": "Выполняется обработка...",
+        "en": "Processing...",
+        "de": "Wird verarbeitet...",
+        "es": "Procesando..."
+    },
+    "Vm.OneWay.StatusDone": {
+        "ru": "Работа завершена!",
+        "en": "Done!",
+        "de": "Fertig!",
+        "es": "¡Hecho!"
+    },
+
+    "Vm.OneTime.Initial": {
+        "ru": "Изначальное значение",
+        "en": "Initial value",
+        "de": "Anfangswert",
+        "es": "Valor inicial"
+    },
+    "Vm.OneTime.WasPeterAt": {
+        "ru": "Я был Питер-Паркером в: {0:T}",
+        "en": "I was Peter Parker at: {0:T}",
+        "de": "Ich war Peter Parker um: {0:T}",
+        "es": "Fui Peter Parker a las: {0:T}"
+    },
+
+    "Msg.OneTime.ValueChanged.Body": {
+        "ru": "Значение в ViewModel изменено!\\nСейчас в ViewModel: {0}\\n\\nВерхний TextBlock обновился\\nНижний TextBox НЕ обновился",
+        "en": "ViewModel value changed!\\nCurrent ViewModel value: {0}\\n\\nTop TextBlock updated\\nBottom TextBox did NOT update",
+        "de": "ViewModel-Wert geändert!\\nAktueller ViewModel-Wert: {0}\\n\\nOberer TextBlock wurde aktualisiert\\nUnterer TextBox wurde NICHT aktualisiert",
+        "es": "¡Valor del ViewModel cambiado!\\nValor actual del ViewModel: {0}\\n\\nEl TextBlock superior se actualizó\\nEl TextBox inferior NO se actualizó"
+    },
+    "Msg.OneTime.ValueChanged.Title": {
+        "ru": "OneTime Demo",
+        "en": "OneTime demo",
+        "de": "OneTime-Demo",
+        "es": "Demo OneTime"
+    },
+    "Msg.OneTime.Updated.Body": {
+        "ru": "TextBox обновлен вручную!\\nТеперь показывает: {0}",
+        "en": "TextBox updated manually!\\nNow shows: {0}",
+        "de": "TextBox manuell aktualisiert!\\nZeigt jetzt: {0}",
+        "es": "¡TextBox actualizado manualmente!\\nAhora muestra: {0}"
+    },
+    "Msg.OneTime.Updated.Title": {
+        "ru": "Ручное обновление",
+        "en": "Manual update",
+        "de": "Manuelles Update",
+        "es": "Actualización manual"
+    },
+    "Triggers.Title": {
+        "ru": "Триггеры (Triggers) в WPF",
+        "en": "Triggers in WPF",
+        "de": "Trigger in WPF",
+        "es": "Disparadores en WPF"
+    },
+    "Triggers.Explanation": {
+        "ru": "Автоматическое изменение свойств при выполнении условий",
+        "en": "Automatic property changes when conditions are met",
+        "de": "Automatische Eigenschaftsänderungen bei erfüllten Bedingungen",
+        "es": "Cambio automático de propiedades cuando se cumplen condiciones"
+    },
+    "Triggers.EnterText": {
+        "ru": "Введите текст: ",
+        "en": "Enter text: ",
+        "de": "Text eingeben: ",
+        "es": "Introduce texto: "
+    },
+    "Triggers.Admin": {
+        "ru": "Администратор",
+        "en": "Admin",
+        "de": "Administrator",
+        "es": "Administrador"
+    },
+    "Triggers.Active": {
+        "ru": "Активный",
+        "en": "Active",
+        "de": "Aktiv",
+        "es": "Activo"
+    },
+    "Triggers.SpecialButton": {
+        "ru": "Специальная кнопка",
+        "en": "Special button",
+        "de": "Spezialknopf",
+        "es": "Botón especial"
+    },
+    "Triggers.AdminActive": {
+        "ru": "⭐ Админ активен!",
+        "en": "⭐ Admin is active!",
+        "de": "⭐ Admin ist aktiv!",
+        "es": "⭐ ¡Admin activo!"
+    },
+    "Triggers.BtnToggleAdmin": {
+        "ru": "Переключить Администратора",
+        "en": "Toggle admin",
+        "de": "Admin umschalten",
+        "es": "Alternar admin"
+    },
+    "Triggers.BtnToggleActive": {
+        "ru": "Переключить Активность",
+        "en": "Toggle active",
+        "de": "Aktiv umschalten",
+        "es": "Alternar activo"
+    },
+    "Triggers.BtnResetAll": {
+        "ru": "Сбросить всё",
+        "en": "Reset all",
+        "de": "Alles zurücksetzen",
+        "es": "Restablecer todo"
+    },
+    "Triggers.AnimatedButtonFormat": {
+        "ru": "Кликни меня! (счёт: {0})",
+        "en": "Click me! (count: {0})",
+        "de": "Klick mich! (Zähler: {0})",
+        "es": "¡Haz clic! (conteo: {0})"
+    },
+    "Triggers.MsgReset.Body": {
+        "ru": "Все триггеры сброшены к исходному состоянию.\\n\\nПроверьте работу каждого типа триггеров заново!",
+        "en": "All triggers were reset.\\n\\nTest each trigger type again!",
+        "de": "Alle Trigger wurden zurückgesetzt.\\n\\nTesten Sie jeden Trigger-Typ erneut!",
+        "es": "Se restablecieron todos los disparadores.\\n\\n¡Vuelve a probar cada tipo!"
+    },
+    "Triggers.MsgReset.Title": {
+        "ru": "Триггеры сброшены",
+        "en": "Triggers reset",
+        "de": "Trigger zurückgesetzt",
+        "es": "Disparadores restablecidos"
+    }
+}
+
