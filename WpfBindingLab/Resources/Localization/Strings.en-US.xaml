@@ -1,0 +1,131 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Main window -->
+    <sys:String x:Key="MainWindow_Title">WPF Binding Lab</sys:String>
+    <sys:String x:Key="MainWindow_LanguageLabel">Language:</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Tabs_DefaultBinding">Default binding</sys:String>
+    <sys:String x:Key="Tabs_TwoWayBinding">Two-way binding</sys:String>
+    <sys:String x:Key="Tabs_OneTimeBinding">One-time binding</sys:String>
+    <sys:String x:Key="Tabs_OneWayBindings">One-way bindings</sys:String>
+    <sys:String x:Key="Tabs_Triggers">Triggers</sys:String>
+
+    <!-- Common -->
+    <sys:String x:Key="Common_PressTabToApply">Press Tab to apply changes</sys:String>
+    <sys:String x:Key="Common_CurrentValueInViewModel">Current value in ViewModel:</sys:String>
+    <sys:String x:Key="Common_ViewModelSeesThisValue">This is what ViewModel sees</sys:String>
+
+    <!-- Default binding view -->
+    <sys:String x:Key="DefaultBinding_Title">Default binding (Default Binding)</sys:String>
+    <sys:String x:Key="DefaultBinding_PeterParkerName">Peter Parker</sys:String>
+    <sys:String x:Key="DefaultBinding_TextBoxLabel">TextBox (default binding = TwoWay):</sys:String>
+    <sys:String x:Key="DefaultBinding_TextBoxHint">By default Mode=TwoWay - editable</sys:String>
+    <sys:String x:Key="DefaultBinding_TextBlockLabel">TextBlock (default binding = OneWay):</sys:String>
+    <sys:String x:Key="DefaultBinding_TextBlockHint">By default Mode=OneWay - read-only</sys:String>
+
+    <!-- TwoWay binding view -->
+    <sys:String x:Key="TwoWay_Title">Two-way binding (TwoWay Binding)</sys:String>
+    <sys:String x:Key="TwoWay_LeftSpiderLabel">Left spider:</sys:String>
+    <sys:String x:Key="TwoWay_RightSpiderLabel">Right spider:</sys:String>
+    <sys:String x:Key="TwoWay_BoundToSpiderText">Bound to: SpiderText</sys:String>
+    <sys:String x:Key="TwoWay_CurrentSpiderTextLabel">Current SpiderText value in ViewModel:</sys:String>
+    <sys:String x:Key="TwoWay_ResetTextButton">Reset text</sys:String>
+    <sys:String x:Key="TwoWay_ChangeFromCodeButton">Change property from code</sys:String>
+
+    <!-- OneTime binding view -->
+    <sys:String x:Key="OneTime_Title">OneTime Binding Demo</sys:String>
+    <sys:String x:Key="OneTime_CurrentValueLabel">Current value in ViewModel:</sys:String>
+    <sys:String x:Key="OneTime_TextBoxLabel">TextBox with OneTime binding:</sys:String>
+    <sys:String x:Key="OneTime_Hint">This is OneTime binding. Loaded once and won't update automatically</sys:String>
+    <sys:String x:Key="OneTime_ChangeValueButton">Change value in VM</sys:String>
+    <sys:String x:Key="OneTime_UpdateTextBoxButton">Update TextBox manually</sys:String>
+
+    <!-- OneWay binding view -->
+    <sys:String x:Key="OneWay_Title">One-way bindings (OneWay Binding)</sys:String>
+    <sys:String x:Key="OneWay_Explanation">Display-only elements ( ViewModel --&gt; View)</sys:String>
+    <sys:String x:Key="OneWay_Section1_Title">1. TextBlock (read-only):</sys:String>
+    <sys:String x:Key="OneWay_Section1_Hint">Mode=OneWay - data comes only from ViewModel</sys:String>
+    <sys:String x:Key="OneWay_Section1_Warn">Can't be changed via UI</sys:String>
+    <sys:String x:Key="OneWay_Section2_Title">2. ProgressBar (display only):</sys:String>
+    <sys:String x:Key="OneWay_CurrentValuePrefix">Current value: </sys:String>
+    <sys:String x:Key="OneWay_Section2_Hint">Mode=OneWay - shows progress from ViewModel</sys:String>
+    <sys:String x:Key="OneWay_Section2_Warn">Can't be dragged (display only)</sys:String>
+    <sys:String x:Key="OneWay_Section3_Title">3. Dynamic status (changes in ViewModel):</sys:String>
+    <sys:String x:Key="OneWay_LastUpdatePrefix">Last update: </sys:String>
+    <sys:String x:Key="OneWay_Section3_Hint">Both properties (StatusMessage and StatusColor) are OneWay</sys:String>
+    <sys:String x:Key="OneWay_Section4_Title">4. Comparison: Slider (TwoWay) vs ProgressBar (OneWay):</sys:String>
+    <sys:String x:Key="OneWay_SliderTitle">Slider (TwoWay):</sys:String>
+    <sys:String x:Key="OneWay_SliderHint">You can drag it → changes the property</sys:String>
+    <sys:String x:Key="OneWay_ProgressBarTitle">ProgressBar (OneWay):</sys:String>
+    <sys:String x:Key="OneWay_ProgressBarHint">Only displays the value</sys:String>
+    <sys:String x:Key="OneWay_ComparisonHint">Slider changes ProgressValue → ProgressBar updates automatically</sys:String>
+    <sys:String x:Key="OneWay_ChangeStatusButton">Change status (ViewModel → View)</sys:String>
+    <sys:String x:Key="OneWay_ResetButton">Reset values</sys:String>
+
+    <!-- Triggers view -->
+    <sys:String x:Key="Triggers_Title">Triggers in WPF</sys:String>
+    <sys:String x:Key="Triggers_Explanation">Automatic property changes when conditions are met</sys:String>
+    <sys:String x:Key="Triggers_WhatHappens_Title">What happens here:</sys:String>
+
+    <sys:String x:Key="Triggers_Property_Title">1. Property Trigger:</sys:String>
+    <sys:String x:Key="Triggers_Property_Explanation">Reacts to changes of element DependencyProperty</sys:String>
+    <sys:String x:Key="Triggers_Property_Button">Hover or click me</sys:String>
+    <sys:String x:Key="Triggers_Property_Bullet1">On hover: color changes to green</sys:String>
+    <sys:String x:Key="Triggers_Property_Bullet2">On press: color changes to red and button scales down</sys:String>
+    <sys:String x:Key="Triggers_Property_Bullet3">Property Trigger uses element properties (IsMouseOver, IsPressed)</sys:String>
+
+    <sys:String x:Key="Triggers_Data_Title">2. Data Trigger:</sys:String>
+    <sys:String x:Key="Triggers_Data_Explanation">Reacts to changes in bound data</sys:String>
+    <sys:String x:Key="Triggers_Data_InputLabel">Enter text:</sys:String>
+    <sys:String x:Key="Triggers_Data_Bullet1">Data Trigger checks bound data (UserInput.Length)</sys:String>
+    <sys:String x:Key="Triggers_Data_Bullet2">Color depends on text length (red=0, yellow=3, green=6)</sys:String>
+    <sys:String x:Key="Triggers_Data_Bullet3">ViewModel connection: when UserInput changes → trigger fires</sys:String>
+
+    <sys:String x:Key="Triggers_Multi_Title">3. MultiDataTrigger:</sys:String>
+    <sys:String x:Key="Triggers_Multi_Explanation">Fires when MULTIPLE conditions are met</sys:String>
+    <sys:String x:Key="Triggers_Multi_Admin">Admin</sys:String>
+    <sys:String x:Key="Triggers_Multi_Active">Active</sys:String>
+    <sys:String x:Key="Triggers_Multi_Button">Special button</sys:String>
+    <sys:String x:Key="Triggers_Multi_AdminActive">⭐ Admin is active!</sys:String>
+    <sys:String x:Key="Triggers_Multi_Bullet1">MultiDataTrigger checks multiple conditions from ViewModel</sys:String>
+    <sys:String x:Key="Triggers_Multi_Bullet2">Button becomes "gold" only if BOTH checkboxes are checked</sys:String>
+    <sys:String x:Key="Triggers_Multi_Bullet3">Real-life example: special access rights</sys:String>
+
+    <sys:String x:Key="Triggers_Event_Title">4. Event Trigger:</sys:String>
+    <sys:String x:Key="Triggers_Event_Explanation">Fires on events, often with animations</sys:String>
+    <sys:String x:Key="Triggers_ClickMe_CountFormat">Click me! (count: {0})</sys:String>
+    <sys:String x:Key="Triggers_ClickCounterLabel">Click counter:</sys:String>
+    <sys:String x:Key="Triggers_Event_Bullet1">Event Trigger fires on events (MouseEnter, Click)</sys:String>
+    <sys:String x:Key="Triggers_Event_Bullet2">On hover: smooth color change in 0.3s</sys:String>
+    <sys:String x:Key="Triggers_Event_Bullet3">On click: scale up/down animation</sys:String>
+    <sys:String x:Key="Triggers_Event_Bullet4">Data Trigger changes indicator color based on counter</sys:String>
+    <sys:String x:Key="Triggers_ToggleAdminButton">Toggle Admin</sys:String>
+    <sys:String x:Key="Triggers_ToggleActiveButton">Toggle Active</sys:String>
+    <sys:String x:Key="Triggers_ResetAllButton">Reset all</sys:String>
+
+    <!-- MessageBoxes / dynamic strings -->
+    <sys:String x:Key="TwoWay_DefaultSpiderText">I am Spider-Man</sys:String>
+    <sys:String x:Key="TwoWay_ChangedInTimeFormat">Changed at {0:T}</sys:String>
+
+    <sys:String x:Key="DefaultBinding_DefaultPeterText">You are Peter Parker</sys:String>
+    <sys:String x:Key="OneTime_DefaultMessage">Initial value</sys:String>
+
+    <sys:String x:Key="OneTime_MessageBox_ChangedCaption">OneTime Demo</sys:String>
+    <sys:String x:Key="OneTime_MessageBox_ChangedMessageFormat">ViewModel value changed!\nCurrent in ViewModel: {0}\n\nTop TextBlock updated\nBottom TextBox did NOT update</sys:String>
+    <sys:String x:Key="OneTime_MessageBox_ManualUpdateCaption">Manual update</sys:String>
+    <sys:String x:Key="OneTime_MessageBox_ManualUpdateMessageFormat">TextBox updated manually!\nNow shows: {0}</sys:String>
+
+    <sys:String x:Key="OneWay_MessageBox_ResetCaption">OneWay Binding Demo</sys:String>
+    <sys:String x:Key="OneWay_MessageBox_ResetMessage">Values were reset.\n\nNote: all OneWay elements updated automatically!</sys:String>
+
+    <sys:String x:Key="Triggers_MessageBox_ResetCaption">Triggers reset</sys:String>
+    <sys:String x:Key="Triggers_MessageBox_ResetMessage">All triggers were reset to the initial state.\n\nTry each trigger type again!</sys:String>
+
+    <!-- OneWay ViewModel statuses -->
+    <sys:String x:Key="OneWay_VM_ReadOnlyText">This text is read-only</sys:String>
+    <sys:String x:Key="OneWay_VM_StatusReady">Ready</sys:String>
+    <sys:String x:Key="OneWay_VM_StatusProcessing">Processing...</sys:String>
+    <sys:String x:Key="OneWay_VM_StatusDone">Done!</sys:String>
+</ResourceDictionary>
