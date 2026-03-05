@@ -484,6 +484,24 @@ namespace WpfBindingLab.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Триггеры сброшены.
+        /// </summary>
+        internal static string Triggers_MessageBox_ResetCaption {
+            get {
+                return ResourceManager.GetString("Triggers_MessageBox_ResetCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Все триггеры сброшены к исходному состоянию.\n\nПроверьте работу каждого типа триггеров заново!.
+        /// </summary>
+        internal static string Triggers_MessageBox_ResetMessage {
+            get {
+                return ResourceManager.GetString("Triggers_MessageBox_ResetMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Наведи на меня мышку или нажми.
         /// </summary>
         internal static string Triggers_PropertyButton {
