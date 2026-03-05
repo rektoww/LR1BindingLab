@@ -6,36 +6,67 @@
         xmlns:local="clr-namespace:WpfBindingLab"
         xmlns:views="clr-namespace:WpfBindingLab.Views"
         xmlns:viewModels="clr-namespace:WpfBindingLab.ViewModels"
+        xmlns:services="clr-namespace:WpfBindingLab.Services"
         mc:Ignorable="d"
-        Title="MainWindow" Height="900" Width="900">
-    <TabControl ItemsSource="{Binding Tabs}">
-        <TabControl.ItemTemplate>
-            <DataTemplate>
-                <TextBlock Text="{Binding Header}" />
-            </DataTemplate>
-        </TabControl.ItemTemplate>
-        <TabControl.ContentTemplate>
-            <DataTemplate>
-                <ContentControl Content="{Binding ViewModel}">
-                    <ContentControl.Resources>
-                        <DataTemplate DataType="{x:Type viewModels:DefaultBindingViewModel}">
-                            <views:DefaultBindingView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:TwoWayBindingViewModel}">
-                            <views:TwoWayBindingView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OneWayBindingViewModel}">
-                            <views:OneWayBindingView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:OneTimeBindingViewModel}">
-                            <views:OneTimeBindingView />
-                        </DataTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:TriggersViewModel}">
-                            <views:TriggersView />
-                        </DataTemplate>
-                    </ContentControl.Resources>
-                </ContentControl>
-            </DataTemplate>
-        </TabControl.ContentTemplate>
-    </TabControl>
+        Title="{DynamicResource MainWindow_Title}"
+        Height="900"
+        Width="900">
+
+    <DockPanel>
+        <!-- Панель с выбором языка -->
+        <Border DockPanel.Dock="Top"
+                Background="White"
+                Padding="10"
+                BorderBrush="DarkGray"
+                BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <TextBlock Text="{DynamicResource MainWindow_LanguageLabel}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"
+                           FontWeight="Bold" />
+                <ComboBox x:Name="LanguageComboBox"
+                          Width="120"
+                          SelectedIndex="0"
+                          SelectionChanged="LanguageComboBox_SelectionChanged">
+                    <ComboBoxItem Tag="ru-RU"
+                                  Content="Русский" />
+                    <ComboBoxItem Tag="en-US"
+                                  Content="English" />
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- TabControl -->
+        <TabControl ItemsSource="{Binding Tabs}">
+            <TabControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Header, Mode=OneWay}" />
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+            <TabControl.ContentTemplate>
+                <DataTemplate>
+                    <ContentControl Content="{Binding ViewModel}">
+                        <ContentControl.Resources>
+                            <DataTemplate DataType="{x:Type viewModels:DefaultBindingViewModel}">
+                                <views:DefaultBindingView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:TwoWayBindingViewModel}">
+                                <views:TwoWayBindingView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OneWayBindingViewModel}">
+                                <views:OneWayBindingView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:OneTimeBindingViewModel}">
+                                <views:OneTimeBindingView />
+                            </DataTemplate>
+                            <DataTemplate DataType="{x:Type viewModels:TriggersViewModel}">
+                                <views:TriggersView />
+                            </DataTemplate>
+                        </ContentControl.Resources>
+                    </ContentControl>
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+        </TabControl>
+    </DockPanel>
 </Window>

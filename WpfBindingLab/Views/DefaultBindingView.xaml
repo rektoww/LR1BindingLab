@@ -12,13 +12,13 @@
             <StackPanel Margin="20">
 
                 <!-- Заголовок -->
-                <TextBlock Text="Привязка по умолчанию (Default Binding)"
+                <TextBlock Text="{DynamicResource DefaultBinding_Title}"
                            FontSize="22"
                            FontWeight="Bold"
                            Margin="0,0,0,20"
                            TextAlignment="Center"
                            Foreground="DarkBlue" />
-                <TextBlock Text="Нажмите Tab для применения изменений"
+                <TextBlock Text="{DynamicResource Common_PressTabToApply}"
                            FontSize="18"
                            FontWeight="SemiBold"
                            Margin="0,0,0,10"
@@ -36,7 +36,7 @@
                         Margin="0,0,0,30"
                         HorizontalAlignment="Center">
                     <StackPanel>
-                        <TextBlock Text="Питер Паркер"
+                        <TextBlock Text="{DynamicResource DefaultBinding_PeterParkerName}"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
                                    Margin="0,0,0,10"
@@ -63,7 +63,7 @@
                     <!-- TextBox с привязкой по умолчанию (TwoWay) -->
                     <StackPanel Grid.Row="0"
                                 Margin="0,0,0,30">
-                        <TextBlock Text="TextBox (привязка по умолчанию = TwoWay):"
+                        <TextBlock Text="{DynamicResource DefaultBinding_TextBoxLabel}"
                                    FontWeight="Bold"
                                    Foreground="DarkRed" />
                         <TextBox Text="{Binding PeterParkerText}"
@@ -73,7 +73,7 @@
                                  BorderBrush="Red"
                                  BorderThickness="2"
                                  VerticalContentAlignment="Center" />
-                        <TextBlock Text="По умолчанию Mode=TwoWay - можно редактировать"
+                        <TextBlock Text="{DynamicResource DefaultBinding_TextBoxHint}"
                                    FontStyle="Italic"
                                    Foreground="Gray"
                                    FontSize="11" />
@@ -82,7 +82,7 @@
                     <!-- TextBlock с привязкой по умолчанию (OneWay) -->
                     <StackPanel Grid.Row="1"
                                 Margin="0,0,0,30">
-                        <TextBlock Text="TextBlock (привязка по умолчанию = OneWay):"
+                        <TextBlock Text="{DynamicResource DefaultBinding_TextBlockLabel}"
                                    FontWeight="Bold"
                                    Foreground="DarkBlue" />
                         <Border BorderBrush="Blue"
@@ -94,7 +94,7 @@
                                        FontSize="14"
                                        TextWrapping="Wrap" />
                         </Border>
-                        <TextBlock Text="По умолчанию Mode=OneWay - только чтение"
+                        <TextBlock Text="{DynamicResource DefaultBinding_TextBlockHint}"
                                    FontStyle="Italic"
                                    Foreground="Gray"
                                    FontSize="11" />
@@ -108,7 +108,7 @@
                             Background="Lavender"
                             CornerRadius="10">
                         <StackPanel>
-                            <TextBlock Text="Текущее значение свойства в ViewModel:"
+                            <TextBlock Text="{DynamicResource Common_CurrentValueInViewModel}"
                                        FontWeight="Bold"
                                        FontSize="13"
                                        Margin="0,0,0,10" />
@@ -122,7 +122,7 @@
                                            TextWrapping="Wrap" />
                             </Border>
 
-                            <TextBlock Text="Это значение видит ViewModel"
+                            <TextBlock Text="{DynamicResource Common_ViewModelSeesThisValue}"
                                        FontStyle="Italic"
                                        Foreground="Purple"
                                        Margin="0,10,0,0"

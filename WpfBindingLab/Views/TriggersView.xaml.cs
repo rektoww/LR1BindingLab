@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using WpfBindingLab.Services;
 
 namespace WpfBindingLab.Views
 {
@@ -40,11 +41,10 @@ namespace WpfBindingLab.Views
             // Сброс текста анимированной кнопки
             AnimatedButton.Content = "Кликни меня! (счёт: 0)";
 
-            MessageBox.Show("Все триггеры сброшены к исходному состоянию.\n\n" +
-                           "Проверьте работу каждого типа триггеров заново!",
-                           "Триггеры сброшены",
-                           MessageBoxButton.OK,
-                           MessageBoxImage.Information);
+            string message = LocalizationService.Instance["Triggers_MessageBox_ResetMessage"];
+            string caption = LocalizationService.Instance["Triggers_MessageBox_ResetCaption"];
+
+            MessageBox.Show(message, caption, MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

@@ -1,30 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using WpfBindingLab.Services;
 using WpfBindingLab.ViewModels;
 
 namespace WpfBindingLab
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
             DataContext = new MainViewModel();
+
+            // Устанавливаем выбранный язык в ComboBox
+            Loaded += (s, e) =>
+            {
+                var currentCulture = LocalizationService.Instance.CurrentCulture.Name;
+                foreach (ComboBoxItem item in LanguageComboBox.Items)
+                {
+                    if (item.Tag.ToString() == currentCulture)
+                    {
+                        LanguageComboBox.SelectedItem = item;
+                        break;
+                    }
+                }
+            };
+        }
+
+        private void LanguageComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (LanguageComboBox.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string culture = selectedItem.Tag.ToString();
+                LocalizationService.Instance.SetCulture(culture);
+            }
         }
     }
 }

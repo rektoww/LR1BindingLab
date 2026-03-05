@@ -13,7 +13,7 @@
             <StackPanel Margin="20">
 
                 <!-- Заголовок -->
-                <TextBlock Text="Триггеры (Triggers) в WPF"
+                <TextBlock Text="{DynamicResource Triggers_Title}"
                            FontSize="22"
                            FontWeight="Bold"
                            Margin="0,0,0,20"
@@ -21,7 +21,7 @@
                            Foreground="DarkBlue" />
 
                 <!-- Пояснение -->
-                <TextBlock Text="Автоматическое изменение свойств при выполнении условий"
+                <TextBlock Text="{DynamicResource Triggers_Explanation}"
                            FontSize="14"
                            TextAlignment="Center"
                            Margin="0,0,0,30"
@@ -36,18 +36,18 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="1. Property Trigger (триггер свойств):"
+                        <TextBlock Text="{DynamicResource Triggers_Property_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="Purple"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Реагирует на изменение свойств DependencyProperty элемента"
+                        <TextBlock Text="{DynamicResource Triggers_Property_Explanation}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
                         <!-- Кнопка с Property Trigger -->
-                        <Button Content="Наведи на меня мышку или нажми"
+                        <Button Content="{DynamicResource Triggers_Property_Button}"
                                 Height="40"
                                 Width="300"
                                 HorizontalAlignment="Center"
@@ -76,7 +76,7 @@
                                             <Setter Property="Background"
                                                     Value="Red" />
                                             <Setter Property="Foreground"
-                                                    Value="Red" />
+                                                    Value="White" />
                                             <Setter Property="RenderTransform">
                                                 <Setter.Value>
                                                     <ScaleTransform ScaleX="0.95"
@@ -98,17 +98,17 @@
                             </Button.Style>
                         </Button>
 
-                        <TextBlock Margin="0,10,0,0"
-                                   TextWrapping="Wrap"
-                                   FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
-                            <LineBreak />
-                            • При наведении мыши: цвет меняется на зеленый
-                            <LineBreak />
-                            • При нажатии: цвет меняется на красный, кнопка уменьшается
-                            <LineBreak />
-                            • Property Trigger работает со свойствами самого элемента (IsMouseOver, IsPressed)
-                        </TextBlock>
+                        <StackPanel Margin="0,10,0,0">
+                            <TextBlock FontWeight="Bold"
+                                       Text="{DynamicResource Triggers_WhatHappens_Title}" />
+                            <TextBlock Text="{DynamicResource Triggers_Property_Bullet1}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Property_Bullet2}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Property_Bullet3}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -120,13 +120,13 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="2. Data Trigger (триггер данных):"
+                        <TextBlock Text="{DynamicResource Triggers_Data_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkBlue"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Реагирует на изменение данных из привязки (Binding)"
+                        <TextBlock Text="{DynamicResource Triggers_Data_Explanation}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
@@ -134,7 +134,7 @@
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center"
                                     Margin="0,10">
-                            <TextBlock Text="Введите текст: "
+                            <TextBlock Text="{DynamicResource Triggers_Data_InputLabel}"
                                        VerticalAlignment="Center" />
                             <TextBox Text="{Binding UserInput, UpdateSourceTrigger=PropertyChanged}"
                                      Width="200"
@@ -150,6 +150,8 @@
                                                          Value="0">
                                                 <Setter Property="Background"
                                                         Value="LightPink" />
+                                                <Setter Property="ToolTip"
+                                                        Value="Поле пустое" />
                                             </DataTrigger>
 
                                             <!-- DataTrigger 2: Если слишком коротко -->
@@ -157,6 +159,8 @@
                                                          Value="3">
                                                 <Setter Property="Background"
                                                         Value="LightYellow" />
+                                                <Setter Property="ToolTip"
+                                                        Value="Слишком коротко" />
                                             </DataTrigger>
 
                                             <!-- DataTrigger 3: Если достаточно длинно -->
@@ -164,24 +168,27 @@
                                                          Value="6">
                                                 <Setter Property="Background"
                                                         Value="LightGreen" />
+                                                <Setter Property="ToolTip"
+                                                        Value="Отличная длина!" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </TextBox.Style>
                             </TextBox>
-                        </StackPanel>                        
+                        </StackPanel>
 
-                        <TextBlock Margin="0,10,0,0"
-                                   TextWrapping="Wrap"
-                                   FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
-                            <LineBreak />
-                            • Data Trigger проверяет <Run FontWeight="Bold">данные из привязки</Run> (UserInput.Length)
-                            <LineBreak />
-                            • Цвет меняется в зависимости от длины текста (красный = 0, желтый = 3, зеленый = 6)
-                            <LineBreak />
-                            • Связь с ViewModel: при изменении UserInput → триггер срабатывает
-                        </TextBlock>
+                        <StackPanel Margin="0,10,0,0">
+                            <TextBlock FontWeight="Bold"
+                                       Text="{DynamicResource Triggers_WhatHappens_Title}" />
+                            <TextBlock Text="{DynamicResource Triggers_Data_Bullet1}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Data_Bullet2}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{DynamicResource Triggers_Data_Bullet3}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -193,13 +200,13 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="3. MultiDataTrigger (мульти-триггер данных):"
+                        <TextBlock Text="{DynamicResource Triggers_Multi_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkGreen"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Срабатывает при выполнении НЕСКОЛЬКИХ условий одновременно"
+                        <TextBlock Text="{DynamicResource Triggers_Multi_Explanation}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
@@ -207,18 +214,18 @@
                         <StackPanel Orientation="Horizontal"
                                     HorizontalAlignment="Center"
                                     Margin="0,10">
-                            <CheckBox Content="Администратор"
+                            <CheckBox Content="{DynamicResource Triggers_Multi_Admin}"
                                       IsChecked="{Binding IsAdmin}"
                                       Margin="10"
                                       VerticalAlignment="Center" />
-                            <CheckBox Content="Активный"
+                            <CheckBox Content="{DynamicResource Triggers_Multi_Active}"
                                       IsChecked="{Binding IsActive}"
                                       Margin="10"
                                       VerticalAlignment="Center" />
                         </StackPanel>
 
                         <!-- Кнопка с MultiDataTrigger -->
-                        <Button Content="Специальная кнопка"
+                        <Button x:Name="SpecialButton"
                                 Height="40"
                                 Width="250"
                                 HorizontalAlignment="Center"
@@ -227,6 +234,8 @@
                                 <Style TargetType="Button">
                                     <Setter Property="Background"
                                             Value="LightGray" />
+                                    <Setter Property="Content"
+                                            Value="{DynamicResource Triggers_Multi_Button}" />
                                     <Setter Property="IsEnabled"
                                             Value="True" />
                                     <Style.Triggers>
@@ -243,24 +252,25 @@
                                             <Setter Property="FontWeight"
                                                     Value="Bold" />
                                             <Setter Property="Content"
-                                                    Value="⭐ Админ активен!" />
+                                                    Value="{DynamicResource Triggers_Multi_AdminActive}" />
                                         </MultiDataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
                         </Button>
 
-                        <TextBlock Margin="0,10,0,0"
-                                   TextWrapping="Wrap"
-                                   FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
-                            <LineBreak />
-                            • MultiDataTrigger проверяет <Run FontWeight="Bold">несколько условий</Run> из ViewModel
-                            <LineBreak />
-                            • Кнопка становится "золотой" только если ОБА флажка включены
-                            <LineBreak />
-                            • Пример реального использования: особые права доступа
-                        </TextBlock>
+                        <StackPanel Margin="0,10,0,0">
+                            <TextBlock FontWeight="Bold"
+                                       Text="{DynamicResource Triggers_WhatHappens_Title}" />
+                            <TextBlock Text="{DynamicResource Triggers_Multi_Bullet1}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Multi_Bullet2}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{DynamicResource Triggers_Multi_Bullet3}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -272,24 +282,24 @@
                         CornerRadius="5"
                         Margin="0,0,0,20">
                     <StackPanel>
-                        <TextBlock Text="4. Event Trigger (триггер событий):"
+                        <TextBlock Text="{DynamicResource Triggers_Event_Title}"
                                    FontWeight="Bold"
                                    FontSize="18"
                                    Foreground="DarkOrange"
                                    Margin="0,0,0,10" />
 
-                        <TextBlock Text="Срабатывает при возникновении события, часто с анимацией"
+                        <TextBlock Text="{DynamicResource Triggers_Event_Explanation}"
                                    FontStyle="Italic"
                                    Margin="0,0,0,10" />
 
                         <!-- Кнопка с Event Trigger и анимацией -->
-                        <Button Content="Кликни меня! (счёт: 0)"
+                        <Button x:Name="AnimatedButton"
+                                Content="Кликни меня! (счёт: 0)"
                                 Height="50"
                                 Width="200"
                                 HorizontalAlignment="Center"
                                 Margin="0,10"
-                                Click="AnimatedButton_Click"
-                                Name="AnimatedButton">
+                                Click="AnimatedButton_Click">
                             <Button.Triggers>
                                 <!-- EventTrigger 1: При наведении мыши -->
                                 <EventTrigger RoutedEvent="MouseEnter">
@@ -337,12 +347,14 @@
                             </Button.RenderTransform>
                         </Button>
 
-                        <TextBlock HorizontalAlignment="Center"
-                                   Margin="0,10">
-                            <Run Text="Счётчик кликов:" />
-                            <Run Text="{Binding ClickCount}"
-                                 FontWeight="Bold" />
-                        </TextBlock>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,10">
+                            <TextBlock Text="{DynamicResource Triggers_ClickCounterLabel}" />
+                            <TextBlock Text="{Binding ClickCount}"
+                                       FontWeight="Bold"
+                                       Margin="5,0,0,0" />
+                        </StackPanel>
 
                         <!-- Индикатор с DataTrigger на основе счётчика -->
                         <Border Height="20"
@@ -383,19 +395,19 @@
                             </Border.Style>
                         </Border>
 
-                        <TextBlock Margin="0,10,0,0"
-                                   TextWrapping="Wrap"
-                                   FontSize="12">
-                            <Run FontWeight="Bold">Что здесь происходит:</Run>
-                            <LineBreak />
-                            • Event Trigger срабатывает на <Run FontWeight="Bold">события</Run> (MouseEnter, Click)
-                            <LineBreak />
-                            • При наведении: плавное изменение цвета за 0.3 секунды
-                            <LineBreak />
-                            • При клике: анимация увеличения/уменьшения
-                            <LineBreak />
-                            • Data Trigger меняет цвет индикатора в зависимости от счётчика
-                        </TextBlock>
+                        <StackPanel Margin="0,10,0,0">
+                            <TextBlock FontWeight="Bold"
+                                       Text="{DynamicResource Triggers_WhatHappens_Title}" />
+                            <TextBlock Text="{DynamicResource Triggers_Event_Bullet1}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Event_Bullet2}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Event_Bullet3}"
+                                       Margin="10,0,0,0" />
+                            <TextBlock Text="{DynamicResource Triggers_Event_Bullet4}"
+                                       Margin="10,0,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -403,21 +415,21 @@
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             Margin="0,20,0,0">
-                    <Button Content="Переключить Администратора"
+                    <Button Content="{DynamicResource Triggers_ToggleAdminButton}"
                             Click="ToggleAdmin_Click"
                             Margin="10"
                             Padding="15,10"
                             Background="LightBlue"
                             FontWeight="Bold" />
 
-                    <Button Content="Переключить Активность"
+                    <Button Content="{DynamicResource Triggers_ToggleActiveButton}"
                             Click="ToggleActive_Click"
                             Margin="10"
                             Padding="15,10"
                             Background="LightGreen"
                             FontWeight="Bold" />
 
-                    <Button Content="Сбросить всё"
+                    <Button Content="{DynamicResource Triggers_ResetAllButton}"
                             Click="ResetAll_Click"
                             Margin="10"
                             Padding="15,10"
@@ -427,5 +439,4 @@
             </StackPanel>
         </Grid>
     </ScrollViewer>
-
 </UserControl>

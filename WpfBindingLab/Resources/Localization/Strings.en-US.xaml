@@ -88,7 +88,7 @@
     <sys:String x:Key="Triggers_Multi_Admin">Admin</sys:String>
     <sys:String x:Key="Triggers_Multi_Active">Active</sys:String>
     <sys:String x:Key="Triggers_Multi_Button">Special button</sys:String>
-    <sys:String x:Key="Triggers_Multi_AdminActive">⭐ Admin is active!</sys:String>
+    <sys:String x:Key="Triggers_Multi_AdminActive">Admin is active!</sys:String>
     <sys:String x:Key="Triggers_Multi_Bullet1">MultiDataTrigger checks multiple conditions from ViewModel</sys:String>
     <sys:String x:Key="Triggers_Multi_Bullet2">Button becomes "gold" only if BOTH checkboxes are checked</sys:String>
     <sys:String x:Key="Triggers_Multi_Bullet3">Real-life example: special access rights</sys:String>

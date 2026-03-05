@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using WpfBindingLab.Services;
 
 namespace WpfBindingLab.ViewModels
 {
@@ -8,43 +9,56 @@ namespace WpfBindingLab.ViewModels
 
         public MainViewModel()
         {
-            // Создаем вкладки
+            // Создаем вкладки с привязкой к локализации
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Привязка по умолчанию",
+                HeaderResourceKey = "Tabs_DefaultBinding",
                 ViewModel = new DefaultBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Двухсторонняя привязка",
+                HeaderResourceKey = "Tabs_TwoWayBinding",
                 ViewModel = new TwoWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Одноразовая привязка",
+                HeaderResourceKey = "Tabs_OneTimeBinding",
                 ViewModel = new OneTimeBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Односторонние привязки",
+                HeaderResourceKey = "Tabs_OneWayBindings",
                 ViewModel = new OneWayBindingViewModel()
             });
             Tabs.Add(new TabItemViewModel
             {
-                Header = "Триггеры",
+                HeaderResourceKey = "Tabs_Triggers",
                 ViewModel = new TriggersViewModel()
             });
+
+            // Подписываемся на смену языка для обновления заголовков
+            LocalizationService.Instance.CultureChanged += (s, e) =>
+            {
+                foreach (var tab in Tabs)
+                {
+                    tab.OnCultureChanged();
+                }
+            };
         }
     }
 
-    // Модель для вкладки
     public class TabItemViewModel : ViewModelBase
     {
-        private string _header;
+        private string _headerResourceKey;
+        public string HeaderResourceKey
+        {
+            get => _headerResourceKey;
+            set => SetField(ref _headerResourceKey, value);
+        }
+
         public string Header
         {
-            get => _header;
-            set => SetField(ref _header, value);
+            get { return LocalizationService.Instance[HeaderResourceKey]; }
         }
 
         private ViewModelBase _viewModel;
@@ -52,6 +66,11 @@ namespace WpfBindingLab.ViewModels
         {
             get => _viewModel;
             set => SetField(ref _viewModel, value);
+        }
+
+        public void OnCultureChanged()
+        {
+            OnPropertyChanged(nameof(Header));
         }
     }
 }

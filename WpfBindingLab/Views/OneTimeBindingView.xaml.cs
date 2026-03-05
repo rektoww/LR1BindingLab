@@ -1,22 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using WpfBindingLab.Services;
 
 namespace WpfBindingLab.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для OneTimeBindingView.xaml
-    /// </summary>
     public partial class OneTimeBindingView : UserControl
     {
         public OneTimeBindingView()
@@ -26,18 +14,17 @@ namespace WpfBindingLab.Views
 
         private void ChangeValue_Click(object sender, RoutedEventArgs e)
         {
-            // Получаем ViewModel
             var vm = (ViewModels.OneTimeBindingViewModel)DataContext;
+            vm.Message = string.Format(
+                "Я был Питер-Паркером в: {0:T}",
+                DateTime.Now);
 
-            // Меняем значение
-            vm.Message = $"Я был Питер-Паркером в: {DateTime.Now:T}";
+            var message = string.Format(
+                "Значение в ViewModel изменено!\nСейчас в ViewModel: {0}\n\nВерхний TextBlock обновился\nНижний TextBox НЕ обновился",
+                vm.Message);
 
-            // Показываем что произошло
             MessageBox.Show(
-                $"Значение в ViewModel изменено!\n" +
-                $"Сейчас в ViewModel: {vm.Message}\n\n" +
-                "Верхний TextBlock обновился\n" +
-                "Нижний TextBox НЕ обновился",
+                message,
                 "OneTime Demo",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
@@ -45,15 +32,16 @@ namespace WpfBindingLab.Views
 
         private void UpdateTextBox_Click(object sender, RoutedEventArgs e)
         {
-            // Принудительно обновляем OneTime TextBox
             var binding = OneTimeTextBox.GetBindingExpression(TextBox.TextProperty);
             binding?.UpdateTarget();
 
-            // Показываем результат
             var vm = (ViewModels.OneTimeBindingViewModel)DataContext;
+            var message = string.Format(
+                "TextBox обновлен вручную!\nТеперь показывает: {0}",
+                vm.Message);
+
             MessageBox.Show(
-                $"TextBox обновлен вручную!\n" +
-                $"Теперь показывает: {vm.Message}",
+                message,
                 "Ручное обновление",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);

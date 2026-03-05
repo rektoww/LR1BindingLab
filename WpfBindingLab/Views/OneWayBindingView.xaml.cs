@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using WpfBindingLab.Services;
 
 namespace WpfBindingLab.Views
 {
@@ -21,11 +22,11 @@ namespace WpfBindingLab.Views
             var vm = (ViewModels.OneWayBindingViewModel)DataContext;
             vm.ResetValues();
 
-            MessageBox.Show("Значения сброшены к исходным.\n\n" +
-                           "Обратите внимание: все OneWay элементы обновились автоматически!",
-                           "OneWay Binding Demo",
-                           MessageBoxButton.OK,
-                           MessageBoxImage.Information);
+            MessageBox.Show(
+                "Значения сброшены к исходным.\n\nОбратите внимание: все OneWay элементы обновились автоматически!",
+                "OneWay Binding Demo",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
     }
 }

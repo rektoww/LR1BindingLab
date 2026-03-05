@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Windows;
+using System.Windows.Media;
 
 namespace WpfBindingLab.Services
 {
@@ -74,6 +75,8 @@ namespace WpfBindingLab.Services
             }
 
             CultureChanged?.Invoke(this, EventArgs.Empty);
+
+            ForceRefreshDynamicResources();
         }
 
         private static bool IsLocalizationDictionary(ResourceDictionary dict)
@@ -82,8 +85,29 @@ namespace WpfBindingLab.Services
                 return false;
 
             var src = dict.Source.OriginalString.Replace('\\', '/');
-            return src.StartsWith("Resources/Localization/Strings.", StringComparison.OrdinalIgnoreCase);
+            return src.Contains("Resources/Localization/Strings.", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void ForceRefreshDynamicResources()
+        {
+            var app = Application.Current;
+            if (app?.MainWindow == null) return;
+
+            UpdateDynamicResources(app.MainWindow);
+        }
+
+        private void UpdateDynamicResources(DependencyObject element)
+        {
+            if (element == null) return;
+
+            element.InvalidateProperty(FrameworkElement.StyleProperty);
+
+            int childCount = VisualTreeHelper.GetChildrenCount(element);
+            for (int i = 0; i < childCount; i++)
+            {
+                var child = VisualTreeHelper.GetChild(element, i);
+                UpdateDynamicResources(child);
+            }
         }
     }
 }
-
